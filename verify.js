@@ -7,7 +7,7 @@
   "use strict";
 
   var API = "https://api.github.com/repos/";
-  var CACHE = "verify.v1";
+  var CACHE = "verify.v2";
   var TTL = 6 * 60 * 60 * 1000;
   var slots = [].slice.call(document.querySelectorAll(".verify[data-repo]"));
   if (!slots.length || !window.fetch) return;
