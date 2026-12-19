@@ -244,9 +244,12 @@
   [dir="rtl"] .label-medium, [dir="rtl"] .label-large, [dir="rtl"] .title-small,
   [dir="rtl"] .title-medium, [dir="rtl"] .headline-small { letter-spacing: 0; }
   [dir="rtl"] .ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
-  [dir="rtl"] ul.card-points { padding-left: 0; padding-right: 20px; }
+  .si { white-space: nowrap; }
+  [dir="rtl"] ul.card-points, [dir="rtl"] ul.facts { list-style: none; padding-left: 0; padding-right: 0; }
+  [dir="rtl"] ul.card-points > li, [dir="rtl"] ul.facts > li { position: relative; padding-right: 1.4em; }
+  [dir="rtl"] ul.card-points > li::before, [dir="rtl"] ul.facts > li::before { content: "\2022"; position: absolute; right: 0; top: 0; }
   [dir="rtl"] ul.social-icons { margin: 0 -8px 0 0; }
-  [dir="rtl"] .go .ms, [dir="rtl"] .with-icon .ms { margin-left: 0; margin-right: 6px; }
+  [dir="rtl"] .go .ms { transform: scaleX(-1); }
   [dir="rtl"] .go .ms { transform: scaleX(-1); }
 </style>
 <script>document.documentElement.classList.add('js');</script>
@@ -271,7 +274,7 @@
 
     <a class="card reveal" href="/loaders.html">
       <h3 class="headline-small title-row"><svg class="app-icon" viewBox="0 0 100 100" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" fill-rule="evenodd" d="M0 0 100 0 100 100 0 100Z M51.74 12.33 59.72 13.54 66.67 16.15 72.74 19.97 75.52 22.4 75.52 22.92 69.79 28.82 69.1 28.99 65.45 26.04 61.63 23.96 57.12 22.4 51.56 21.7 51.04 21.18 51.04 12.67Z M46.88 12.5 48.78 12.67 48.44 21.53 44.62 21.88 39.41 23.44 34.38 26.04 31.08 28.82 30.21 28.65 24.65 22.92 24.65 22.4 28.12 19.44 33.68 16.15 40.8 13.54Z M22.57 24.48 26.56 28.12 28.82 31.08 25.69 34.9 22.92 40.62 21.53 48.44 12.67 48.78 13.02 43.23 15.1 36.11 18.4 29.69Z M77.08 24.48 77.6 24.48 80.56 27.95 84.55 34.9 86.98 42.53 87.67 47.92 87.33 48.96 78.47 48.78 77.95 44.27 76.56 39.58 73.96 34.55 71.18 31.25 71.18 30.38Z M41.49 29.86 42.19 29.86 49.65 37.67 50.35 37.67 57.81 29.86 58.51 29.86 58.51 51.91 67.88 52.26 67.71 53.12 50.52 70.31 49.48 70.31 32.12 52.78 32.29 52.08 41.49 51.91Z M41.67 55.56 39.76 55.73 49.65 65.8 50.35 65.8 60.07 56.08 60.07 55.38 55.9 55.56 55.21 55.03 55.21 37.5 50.17 42.36 44.79 37.5 44.79 55.03 44.1 55.56Z M12.67 51.04 21.53 51.22 22.05 55.73 23.61 60.76 25.52 64.58 28.99 69.1 22.92 75.52 22.4 75.52 19.44 72.05 15.1 64.24 13.02 57.47Z M78.82 51.04 87.33 51.04 87.67 52.08 86.46 59.72 84.38 65.45 80.56 72.05 77.6 75.52 76.91 75.52 71.01 69.1 73.26 66.49 76.04 61.63 77.43 57.81 78.3 51.74Z M30.56 71.01 35.42 74.48 39.24 76.39 44.27 77.95 48.78 78.47 48.96 87.33 47.92 87.67 42.53 86.98 36.63 85.24 31.77 82.99 25.52 78.65 24.48 77.08Z M69.1 71.01 69.79 71.18 75.52 77.08 74.31 78.82 68.58 82.81 63.02 85.42 54.34 87.5 51.04 87.33 51.22 78.47 55.73 77.95 60.76 76.39 64.58 74.48Z"/></svg>LOADERS</h3>
-      <p class="label-medium meta">تطبيق أندرويد &middot; <span class="ltr">Kotlin, Jetpack Compose</span> &middot; <span class="ltr">yt-dlp and FFmpeg</span> &middot; <span class="ltr">GPL-3.0-or-later</span></p>
+      <p class="label-medium meta"><span class="si">تطبيق أندرويد &middot;</span> <span class="si"><span class="ltr">Kotlin, Jetpack Compose</span> &middot;</span> <span class="si"><span class="ltr">yt-dlp and FFmpeg</span> &middot;</span> <span class="ltr">GPL-3.0-or-later</span></p>
       <p class="label-medium specs-row"><span class="ltr">v1.0.0 &middot; 110 MB &middot; Android 7.0+ &middot; arm64-v8a, x86_64</span></p>
       <p class="body-medium line">بينزّل الفيديو والصوت من لينك على الموبايل: الصيغ اللي المصدر بيرجّعها فعلًا، ومسارات منفصلة بتتدمج بـ<span class="ltr">FFmpeg</span>، وتنزيلات بتكمّل لما التطبيق يروح للخلفية، ومحرّك بيحدّث نفسه. النسخة <span class="ltr">1.0.0</span> متاحة للتحميل.</p>
       <ul class="card-points">
@@ -288,7 +291,7 @@
 
     <a class="card reveal" href="https://github.com/ziad-developer-test/ytdlp-android-kit">
       <h3 class="headline-small">ytdlp-android-kit</h3>
-      <p class="label-medium meta">مكتبة أندرويد &middot; <span class="ltr">Kotlin, CPython</span> &middot; <span class="ltr">MIT</span></p>
+      <p class="label-medium meta"><span class="si">مكتبة أندرويد &middot;</span> <span class="si"><span class="ltr">Kotlin, CPython</span> &middot;</span> <span class="ltr">MIT</span></p>
       <p class="body-medium line">مكتبة مستقلة بتشغّل <span class="ltr">yt-dlp</span> كعملية ابن على مفسّر <span class="ltr">CPython</span> مدمج مع التطبيق، بواجهة برمجية لاستخراج المعلومات والتنزيل مع نسبة التقدّم والإلغاء. <span class="ltr">FFmpeg</span> و<span class="ltr">ffprobe</span> من نسخة <span class="ltr">LGPL</span> من غير مكوّنات <span class="ltr">GPL</span>.</p>
       <span class="label-large go">المصدر على <span class="ltr">GitHub</span><span class="ms" aria-hidden="true">open_in_new</span></span>
     </a>
