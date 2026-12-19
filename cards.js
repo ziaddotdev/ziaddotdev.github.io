@@ -508,6 +508,12 @@
   function start() {
     enableShare();
     initShare();
+    var vl = document.getElementById("version-list");
+    if (vl && vl.getAttribute("data-static") === "true") {
+      state.latest = fallbackRelease();
+      state.ready = true;
+      return;
+    }
     loadReleases()
       .then(function (list) {
         state.latest = list[0];
