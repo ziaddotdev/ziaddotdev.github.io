@@ -33,3 +33,18 @@
     .brand-mark { width: 20px; height: 20px; }
     .brand-mark.ipn { width: 24px; height: 19px; }
   }
+
+/* Verified-commit badge. This sheet loads on every page, so the badge rules
+   live here next to the other shared pieces. The slot keeps zero width until
+   GitHub reports a verified commit, then widens to the icon; when the latest
+   commit is not verified the slot stays empty and nothing is drawn. */
+  .verify { display: inline-flex; align-items: center; flex: 0 0 auto; width: 0; height: 24px; }
+  .verify.is-on { width: 24px; }
+  .verify-badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    position: relative; z-index: 1;
+    width: 24px; height: 24px; border-radius: var(--md-shape-full);
+    color: var(--md-primary); text-decoration: none;
+  }
+  .verify-badge:hover, .verify-badge:focus-visible { background: var(--md-surface-container-high); }
+  .verify-badge .ms { font-size: 18px; }
