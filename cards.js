@@ -43,23 +43,6 @@
     }
   }
 
-  function fmtDateAr(iso) {
-    if (!iso) return "";
-    var d = new Date(iso);
-    if (isNaN(d.getTime())) return "";
-    try {
-      return d.toLocaleDateString("ar-EG-u-nu-latn", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
-    } catch (e) {
-      return "";
-    }
-  }
-
-  function arabicSection(body) {
-    var parts = String(body || "").split(/^\s*---\s*ar\s*---\s*$/im);
-    if (parts.length < 2) return "";
-    return strip(parts.slice(1).join("\n").split(/\n\s*[-*]\s+/)[0]);
-  }
-
   function parseRelease(r) {
     var tag = r.tag_name || "";
     var version = tag.replace(/^v/i, "") || strip(r.name);
@@ -99,8 +82,6 @@
       date: fmtDate(r.published_at),
       notes: r.html_url || ("https://github.com/" + REPO + "/releases/tag/" + tag),
       summary: intro || allBullets[0] || "",
-      arSummary: arabicSection(r.body),
-      dateAr: fmtDateAr(r.published_at),
       whatsNew: bullets(whats).slice(0, 3),
       fixes: bullets(fixes).slice(0, 3),
       size: size
@@ -123,24 +104,6 @@
       })
       .join("");
     ol.setAttribute("data-source", "api");
-  }
-
-  function renderVersionsAr(list) {
-    var ol = document.getElementById("version-list");
-    if (!ol || !list.length) return;
-    ol.innerHTML = list
-      .map(function (r) {
-        return (
-          '<li><div class="v-head"><span class="title-medium">' + esc(r.version) +
-          '</span> <span class="body-medium v-date">' + esc(r.dateAr || r.date) + "</span></div>" +
-          '<p class="body-medium">' + esc(r.arSummary) + "</p>" +
-          '<p class="body-medium v-links"><a class="with-icon" href="' + esc(r.notes) + '">' +
-          '<span class="ms" aria-hidden="true">description</span>ملاحظات إصدار ' + esc(r.version) +
-          "</a></p></li>"
-        );
-      })
-      .join("");
-    ol.setAttribute("data-source", "api-ar");
   }
 
   function loadReleases() {
@@ -545,27 +508,6 @@
   function start() {
     enableShare();
     initShare();
-    var vl = document.getElementById("version-list");
-    if (vl && vl.getAttribute("data-static") === "true") {
-      // Arabic pages keep their translated markup unless a release carries an
-      // Arabic section (--- ar ---) in its body on GitHub.
-      loadReleases()
-        .then(function (list) {
-          var ar = list.filter(function (r) { return r.arSummary; });
-          if (ar.length) {
-            renderVersionsAr(ar);
-            state.latest = ar[0];
-          } else {
-            state.latest = fallbackRelease();
-          }
-          state.ready = true;
-        })
-        .catch(function () {
-          state.latest = fallbackRelease();
-          state.ready = true;
-        });
-      return;
-    }
     loadReleases()
       .then(function (list) {
         state.latest = list[0];

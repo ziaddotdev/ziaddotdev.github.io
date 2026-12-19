@@ -142,8 +142,9 @@
   }
   .ms-24 { font-size: 24px; vertical-align: 0; }
   .ms-32 { font-size: 32px; vertical-align: 0; }
-  .with-icon { display: inline-flex; align-items: center; gap: 8px; }
+  .with-icon { display: inline-flex; align-items: center; gap: 8px; flex-wrap: nowrap; white-space: nowrap; max-width: 100%; }
   .with-icon .ms { font-size: 18px; }
+  .nw { white-space: nowrap; }
   .title-row { display: flex; align-items: center; gap: 8px; }
   .app-icon { width: 24px; height: 24px; display: block; }
   .app-icon-lg { width: 40px; height: 40px; display: block; }
@@ -237,16 +238,11 @@
   footer a { color: var(--md-on-surface-variant); }
 </style>
 <script>document.documentElement.classList.add('js');</script>
-<link rel="alternate" hreflang="en" href="https://ziad-developer-test.github.io/">
-<link rel="alternate" hreflang="ar" href="https://ziad-developer-test.github.io/ar/">
-<link rel="alternate" hreflang="x-default" href="https://ziad-developer-test.github.io/">
-<link rel="stylesheet" href="/lang.css">
 <link rel="stylesheet" href="/motion.css">
 <link rel="stylesheet" href="/about.css">
 </head>
 <body>
 <div class="page">
-  <div class="lang-row"><a class="lang-switch" href="/ar/" hreflang="ar" lang="ar" data-lang="ar">العربية</a></div>
   <header class="hero">
     <h1 class="display-small" data-kinetic>Ziad Yahya</h1>
     <p class="title-medium role">Android and full-stack web developer, El-Tell El-Kebir, Ismailia</p>
@@ -283,11 +279,10 @@
 
   {% include_relative _about.html %}
   <footer class="reveal">
-    <p class="body-medium">Code and issues: <a class="with-icon" href="https://github.com/ziad-developer-test">github.com/ziad-developer-test<span class="ms" aria-hidden="true">open_in_new</span></a>. The fastest way to reach me is an issue or a pull request on either repository.</p>
+    <p class="body-medium">Code and issues: <span class="nw"><a class="with-icon" href="https://github.com/ziad-developer-test">github.com/ziad-developer-test<span class="ms" aria-hidden="true">open_in_new</span></a>.</span> The fastest way to reach me is an issue or a pull request on either repository.</p>
   </footer>
 </div>
 <script src="/motion.js" defer></script>
 <script src="/hero-type.js" defer></script>
-<script src="/lang.js" defer></script>
 </body>
 </html>

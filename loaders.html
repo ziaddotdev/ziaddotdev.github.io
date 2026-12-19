@@ -142,7 +142,7 @@
   }
   .ms-24 { font-size: 24px; vertical-align: 0; }
   .ms-32 { font-size: 32px; vertical-align: 0; }
-  .with-icon { display: inline-flex; align-items: center; gap: 8px; }
+  .with-icon { display: inline-flex; align-items: center; gap: 8px; flex-wrap: nowrap; white-space: nowrap; max-width: 100%; }
   .inline-icon { display: inline-block; }
   .inline-icon .ms { vertical-align: -0.2em; margin-right: 6px; }
   .title-row { display: flex; align-items: center; gap: 8px; }
@@ -150,6 +150,14 @@
   .app-icon-lg { width: 40px; height: 40px; display: block; }
   .gh-mark { width: 20px; height: 20px; fill: currentColor; display: block; }
   .section-title.with-icon { margin-top: 32px; }
+  footer .footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+  footer .footer-links .si { display: inline-flex; align-items: center; gap: 14px; }
+  footer .footer-links .sep { color: var(--md-sys-color-outline); }
+  @media (max-width: 520px) {
+    footer .footer-links { flex-direction: column; align-items: flex-start; gap: 8px; }
+    footer .footer-links .si { gap: 0; }
+    footer .footer-links .sep { display: none; }
+  }
   .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin: 24px 0 0; }
   .cta-note { color: var(--md-on-surface-variant); margin: 0; }
 
@@ -341,7 +349,7 @@
 
     {% include_relative _about.html %}
   <footer class="reveal">
-    <p class="body-medium"><a class="with-icon" href="/"><span class="ms" aria-hidden="true">arrow_back</span>Back to the site</a> &middot; <a class="with-icon" href="https://github.com/ziad-developer-test/loaders-media-collector/releases">Releases<span class="ms" aria-hidden="true">open_in_new</span></a> &middot; <a class="with-icon" href="https://github.com/ziad-developer-test">github.com/ziad-developer-test<span class="ms" aria-hidden="true">open_in_new</span></a></p>
+    <p class="body-medium footer-links"><span class="si"><a class="with-icon" href="/"><span class="ms" aria-hidden="true">arrow_back</span>Back to the site</a><span class="sep">&middot;</span></span> <span class="si"><a class="with-icon" href="https://github.com/ziad-developer-test/loaders-media-collector/releases">Releases<span class="ms" aria-hidden="true">open_in_new</span></a><span class="sep">&middot;</span></span> <a class="with-icon" href="https://github.com/ziad-developer-test">github.com/ziad-developer-test<span class="ms" aria-hidden="true">open_in_new</span></a></p>
   </footer>
 </div>
 <script src="cards.js" defer></script>
