@@ -35,16 +35,34 @@
   }
 
 /* Verified-commit badge. This sheet loads on every page, so the badge rules
-   live here next to the other shared pieces. The slot keeps zero width until
-   GitHub reports a verified commit, then widens to the icon; when the latest
-   commit is not verified the slot stays empty and nothing is drawn. */
+   live here next to the other shared pieces. The badge shows what GitHub
+   reports about the repo's latest commit, and the panel it opens shows the
+   commit and GitHub's verdict in place: nothing links out. */
   .verify { display: inline-flex; align-items: center; flex: 0 0 auto; width: 0; height: 24px; }
   .verify.is-on { width: 24px; }
   .verify-badge {
     display: inline-flex; align-items: center; justify-content: center;
     position: relative; z-index: 1;
-    width: 24px; height: 24px; border-radius: var(--md-shape-full);
-    color: var(--md-primary); text-decoration: none;
+    width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer;
+    border-radius: var(--md-shape-full); color: var(--md-primary);
   }
+  .verify-badge.is-no { color: var(--md-on-surface-variant); }
   .verify-badge:hover, .verify-badge:focus-visible { background: var(--md-surface-container-high); }
   .verify-badge .ms { font-size: 18px; }
+
+  .verify-panel {
+    position: relative; z-index: 1;
+    margin: 10px 0 0; padding: 12px 14px;
+    background: var(--md-surface-container-high);
+    border-radius: var(--md-shape-md);
+    color: var(--md-on-surface-variant);
+  }
+  .verify-panel[hidden] { display: none; }
+  .verify-panel p { margin: 0; }
+  .vp-head { display: flex; align-items: center; gap: 6px; color: var(--md-on-surface); }
+  .vp-head .ms { font-size: 18px; color: var(--md-primary); }
+  .verify-panel.is-no .vp-head .ms { color: var(--md-on-surface-variant); }
+  .vp-state { font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: .1px; }
+  .vp-commit { font-size: 12px; line-height: 16px; letter-spacing: .4px; margin-top: 4px !important; }
+  .vp-msg { font-size: 13px; line-height: 18px; color: var(--md-on-surface); margin-top: 6px !important; }
+  .vp-note { font-size: 12px; line-height: 16px; margin-top: 6px !important; }

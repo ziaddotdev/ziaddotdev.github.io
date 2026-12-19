@@ -1,9 +1,8 @@
 /* Verified-commit badge.
    Each .verify[data-repo] slot asks the GitHub API for that repo's latest
-   commit and shows a badge only when GitHub itself reports the commit as
-   verified. The badge links to the commit, where GitHub shows the Verified
-   state. Nothing is drawn when the commit is unsigned, the request fails, or
-   the rate limit is hit, so the badge never claims more than GitHub does. */
+   commit. The badge shows the state GitHub reports, and clicking it reveals
+   the commit and GitHub's verification verdict in place on the page: nothing
+   links out, and nothing is drawn while the answer is unknown. */
 (function () {
   "use strict";
 
@@ -12,6 +11,8 @@
   var TTL = 6 * 60 * 60 * 1000;
   var slots = [].slice.call(document.querySelectorAll(".verify[data-repo]"));
   if (!slots.length || !window.fetch) return;
+
+  var seq = 0;
 
   function read() {
     try { return JSON.parse(window.localStorage.getItem(CACHE) || "{}") || {}; }
@@ -33,19 +34,98 @@
     } catch (e) { return ""; }
   }
 
-  function paint(slot, rec) {
-    if (!rec || rec.verified !== true || !rec.sha || !rec.repo) return;
-    var a = document.createElement("a");
-    a.className = "verify-badge";
-    a.href = "https://github.com/" + rec.repo + "/commit/" + rec.sha;
-    a.target = "_blank";
-    a.rel = "noopener";
-    var label = "Verified commit " + short(rec.sha) +
-      (rec.date ? " from " + day(rec.date) : "") + " in " + rec.repo;
-    a.title = label;
-    a.setAttribute("aria-label", label + " (opens the commit on GitHub)");
-    a.innerHTML = '<span class="ms" aria-hidden="true">verified</span>';
-    slot.appendChild(a);
+  function verdict(rec) {
+    if (rec.verified === true) {
+      return {
+        icon: "verified",
+        ok: true,
+        state: "Verified by GitHub",
+        note: rec.reason === "valid"
+          ? "Signed commit, and GitHub accepts the signature."
+          : "GitHub accepts the signature on this commit."
+      };
+    }
+    return {
+      icon: "gpp_maybe",
+      ok: false,
+      state: "Not verified by GitHub",
+      note: rec.reason === "unsigned"
+        ? "The latest commit is not signed, so GitHub does not mark it verified."
+        : "GitHub does not accept the signature on this commit (" + (rec.reason || "unknown") + ")."
+    };
+  }
+
+  function line(cls, text) {
+    var p = document.createElement("p");
+    p.className = cls;
+    if (text != null) p.textContent = text;
+    return p;
+  }
+
+  function buildPanel(rec) {
+    var v = verdict(rec);
+    var panel = document.createElement("div");
+    panel.className = "verify-panel" + (v.ok ? "" : " is-no");
+    panel.id = "verify-panel-" + (++seq);
+    panel.hidden = true;
+
+    var head = line("vp-head");
+    var icon = document.createElement("span");
+    icon.className = "ms vp-icon";
+    icon.setAttribute("aria-hidden", "true");
+    icon.textContent = v.icon;
+    var state = document.createElement("span");
+    state.className = "vp-state";
+    state.textContent = v.state;
+    head.appendChild(icon);
+    head.appendChild(state);
+    panel.appendChild(head);
+
+    var commit = line("vp-commit");
+    var sha = document.createElement("span");
+    sha.className = "vp-sha";
+    sha.textContent = short(rec.sha);
+    commit.appendChild(sha);
+    var when = day(rec.date);
+    if (when) {
+      var d = document.createElement("span");
+      d.className = "vp-date";
+      d.textContent = " \u00b7 " + when;
+      commit.appendChild(d);
+    }
+    panel.appendChild(commit);
+
+    if (rec.message) panel.appendChild(line("vp-msg", rec.message));
+    panel.appendChild(line("vp-note", v.note));
+    return panel;
+  }
+
+  function mount(slot, rec) {
+    if (slot.getAttribute("data-mounted")) return;
+    slot.setAttribute("data-mounted", "1");
+
+    var row = slot.closest(".title-row") || slot.parentNode;
+    var panel = buildPanel(rec);
+    row.parentNode.insertBefore(panel, row.nextSibling);
+
+    var v = verdict(rec);
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "verify-badge" + (v.ok ? "" : " is-no");
+    btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-controls", panel.id);
+    btn.setAttribute("aria-label", v.state + " \u2014 show the latest commit for " + rec.repo);
+    btn.title = v.state + " \u2014 latest commit " + short(rec.sha);
+    btn.innerHTML = '<span class="ms" aria-hidden="true">' + v.icon + "</span>";
+    btn.addEventListener("click", function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      var open = panel.hidden;
+      panel.hidden = !open;
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+
+    slot.appendChild(btn);
     slot.classList.add("is-on");
   }
 
@@ -65,6 +145,7 @@
         verified: v.verified === true,
         reason: v.reason || "",
         date: (c.commit.committer && c.commit.committer.date) || "",
+        message: String(c.commit.message || "").split("\n")[0].trim(),
         ts: Date.now()
       };
     });
@@ -78,7 +159,7 @@
     var hit = cached[repo];
 
     if (hit && hit.sha && (now - (hit.ts || 0) < TTL)) {
-      paint(slot, hit);
+      mount(slot, hit);
       return;
     }
 
@@ -87,10 +168,10 @@
       var all = read();
       all[repo] = rec;
       write(all);
-      paint(slot, rec);
+      mount(slot, rec);
     }).catch(function () {
-      /* A cached verified commit is still a true statement about that commit. */
-      if (hit && hit.sha) paint(slot, hit);
+      /* A cached commit is still a true statement about that commit. */
+      if (hit && hit.sha) mount(slot, hit);
     });
   });
 })();
