@@ -104,6 +104,15 @@
       opacity var(--md-motion-duration-medium2) var(--md-motion-easing-standard-decelerate),
       transform var(--md-motion-duration-medium3) var(--md-motion-easing-emphasized-decelerate);
   }
+  /* A card keeps its elevation transition after it has revealed, so the
+     hover lift and the shadow still share one timeline. */
+  html.js .card.reveal.is-in {
+    transition:
+      opacity var(--md-motion-duration-medium2) var(--md-motion-easing-standard-decelerate),
+      transform var(--md-motion-duration-medium2) var(--md-motion-easing-emphasized-decelerate),
+      box-shadow var(--md-motion-duration-short4) var(--md-motion-easing-standard),
+      background-color var(--md-motion-duration-short4) var(--md-motion-easing-standard);
+  }
 
   /* One restrained hero entrance, staggered by 40ms. */
   html.js .hero > * {
