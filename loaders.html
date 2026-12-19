@@ -5,115 +5,267 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LOADERS - an Android media downloader by Ziad Yahya</title>
 <meta name="description" content="LOADERS saves video and audio from a link on the phone, using yt-dlp and FFmpeg. Version 1.0.0, Android 7.0+, GPL-3.0-or-later.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,500;8..144,700&family=Roboto+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #fbfbfa; --ink: #16161a; --muted: #5c5c66; --line: #e3e3df;
-    --card: #ffffff; --accent: #1b5e20; --accent-ink: #ffffff;
-    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+/* Material 3 tokens, hand-written (no framework).
+   One seed colour: #386A20. Tonal palette built from its hue; each tone is the
+   HSL lightness whose relative luminance matches CIE L* = tone, so tone 40
+   lands where M3 puts primary in a light scheme. Roles follow M3:
+   primary 40/80, containers 90/30, surface 98/6, on-surface 10/90,
+   on-surface-variant 30/80, outline 50/60. */
+:root {
+    --md-primary: #396A21;
+    --md-on-primary: #FFFFFF;
+    --md-primary-container: #CEEBC0;
+    --md-on-primary-container: #111F0A;
+    --md-secondary: #4E6543;
+    --md-on-secondary: #FFFFFF;
+    --md-secondary-container: #DCE5D8;
+    --md-on-secondary-container: #171D14;
+    --md-tertiary: #396A21;
+    --md-on-tertiary: #FFFFFF;
+    --md-surface: #F9F9F9;
+    --md-on-surface: #1A1C19;
+    --md-surface-variant: #DFE4DD;
+    --md-on-surface-variant: #404A3B;
+    --md-surface-container-lowest: #FFFFFF;
+    --md-surface-container-low: #F3F4F2;
+    --md-surface-container: #EDEEEC;
+    --md-surface-container-high: #E7E9E6;
+    --md-surface-container-highest: #DFE4DD;
+    --md-outline: #6B7C63;
+    --md-outline-variant: #C0C9BC;
+    --md-inverse-surface: #2E312C;
+    --md-inverse-on-surface: #F0F1EF;
+    --md-error: #BA1A1A;
+    --md-on-error: #FFFFFF;
+    --md-error-container: #FFDAD6;
+    --md-on-error-container: #410002;
+    --md-elev-0: none;
+    --md-elev-1: 0 1px 2px rgba(0,0,0,.30), 0 1px 3px 1px rgba(0,0,0,.15);
+    --md-elev-2: 0 1px 2px rgba(0,0,0,.30), 0 2px 6px 2px rgba(0,0,0,.15);
+    --md-shape-xs: 4px; --md-shape-sm: 8px; --md-shape-md: 12px;
+    --md-shape-lg: 16px; --md-shape-xl: 28px; --md-shape-full: 999px;
+    --md-space-1: 8px; --md-space-2: 16px; --md-space-3: 24px;
+    --md-space-4: 32px; --md-space-6: 48px; --md-space-8: 64px;
+    color-scheme: light;
   }
   @media (prefers-color-scheme: dark) {
-    :root { --bg: #0f0f12; --ink: #f1f1f4; --muted: #a2a2ae; --line: #26262e; --card: #15151a; --accent: #4caf50; --accent-ink: #0b140b; }
+    :root {
+    --md-primary: #9BD67E;
+    --md-on-primary: #1D3611;
+    --md-primary-container: #2B4F19;
+    --md-on-primary-container: #CEEBC0;
+    --md-secondary: #BACCB2;
+    --md-on-secondary: #283422;
+    --md-secondary-container: #3A4B32;
+    --md-on-secondary-container: #DCE5D8;
+    --md-tertiary: #9BD67E;
+    --md-on-tertiary: #1D3611;
+    --md-surface: #121412;
+    --md-on-surface: #E1E3E0;
+    --md-surface-variant: #404A3B;
+    --md-on-surface-variant: #C0C9BC;
+    --md-surface-container-lowest: #0D0E0D;
+    --md-surface-container-low: #1A1C19;
+    --md-surface-container: #1E201D;
+    --md-surface-container-high: #282B26;
+    --md-surface-container-highest: #323630;
+    --md-outline: #84967C;
+    --md-outline-variant: #404A3B;
+    --md-inverse-surface: #E1E3E0;
+    --md-inverse-on-surface: #2E312C;
+    --md-error: #FFB4AB;
+    --md-on-error: #690005;
+    --md-error-container: #93000A;
+    --md-on-error-container: #FFDAD6;
+      --md-elev-1: 0 1px 3px rgba(0,0,0,.55), 0 1px 2px rgba(0,0,0,.45);
+      --md-elev-2: 0 2px 6px rgba(0,0,0,.55), 0 1px 3px rgba(0,0,0,.45);
+      color-scheme: dark;
+    }
   }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
   body {
-    margin: 0; background: var(--bg); color: var(--ink);
-    font: 16px/1.65 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    margin: 0; background: var(--md-surface); color: var(--md-on-surface);
+    font-family: "Roboto Flex", Roboto, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    font-size: 16px; line-height: 24px; letter-spacing: .5px;
     -webkit-font-smoothing: antialiased;
   }
-  .wrap { max-width: 46rem; margin: 0 auto; padding: 3rem 1.5rem 4rem; }
-  a { text-underline-offset: 2px; }
-  .back { display: inline-block; font-size: .9rem; color: var(--muted); text-decoration: none; margin-bottom: 2rem; }
-  .back:hover { color: var(--ink); }
-  h1 { font-size: clamp(2rem, 5.5vw, 2.7rem); line-height: 1.1; letter-spacing: -.025em; margin: 0 0 .5rem; }
-  .meta { color: var(--muted); font-size: .9rem; margin: 0 0 1.6rem; }
-  p.body { margin: 0 0 1rem; }
-  h2 { font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin: 2.6rem 0 1rem; }
-  .download { background: var(--card); border: 1px solid var(--line); border-radius: .9rem; padding: 1.5rem; margin: 1.8rem 0 0; }
-  .download .specs { margin: 0 0 1.1rem; color: var(--muted); font-size: .92rem; }
-  .btn { display: inline-block; background: var(--accent); color: var(--accent-ink); font-weight: 600; text-decoration: none; padding: .8rem 1.4rem; border-radius: .55rem; }
-  .btn:hover { filter: brightness(1.08); }
-  .hash { margin: .9rem 0 0; font-size: .82rem; color: var(--muted); }
-  .hash code { display: block; margin-top: .35rem; font-family: var(--mono); font-size: .78rem; color: var(--ink); word-break: break-all; line-height: 1.5; }
-  .after { margin: 1rem 0 0; font-size: .9rem; color: var(--muted); }
-  .after a { color: var(--ink); }
-  .shots { display: flex; gap: 1rem; flex-wrap: wrap; margin: 0; }
-  .shots figure { margin: 0; width: calc(50% - .5rem); min-width: 10rem; }
-  .shots img { width: 100%; border: 1px solid var(--line); border-radius: .6rem; height: auto; display: block; }
-  .shots figcaption { font-size: .8rem; color: var(--muted); margin-top: .5rem; }
-  ol.versions { list-style: none; margin: 0; padding: 0; }
-  ol.versions > li { border-top: 1px solid var(--line); padding: 1.1rem 0 0; margin: 0 0 1.1rem; }
-  ol.versions > li:first-child { border-top: 0; padding-top: 0; }
-  .v-head { display: flex; align-items: baseline; gap: .6rem; margin-bottom: .35rem; }
-  .v-head strong { font-size: 1rem; }
-  .v-date { color: var(--muted); font-size: .85rem; }
-  ol.versions p { margin: 0 0 .5rem; }
-  ol.versions .v-links { font-size: .88rem; color: var(--muted); margin: 0; }
-  ol.versions .v-links a { color: var(--ink); }
-  ul.facts { margin: 0; padding-left: 1.1rem; }
-  ul.facts li { margin-bottom: .35rem; }
-  footer { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
-  footer a { color: var(--ink); }
+  .page { max-width: 840px; margin: 0 auto; padding: 48px 24px 64px; }
+
+  .display-small { font-size: 36px; line-height: 44px; font-weight: 400; letter-spacing: 0; margin: 0 0 8px; }
+  .headline-small { font-size: 24px; line-height: 32px; font-weight: 400; letter-spacing: 0; margin: 0 0 8px; }
+  .title-large { font-size: 22px; line-height: 28px; font-weight: 400; letter-spacing: 0; margin: 0; }
+  .title-medium { font-size: 16px; line-height: 24px; font-weight: 500; letter-spacing: .15px; margin: 0; }
+  .title-small { font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: .1px; margin: 0; }
+  .body-large { font-size: 16px; line-height: 24px; letter-spacing: .5px; margin: 0; }
+  .body-medium { font-size: 14px; line-height: 20px; letter-spacing: .25px; margin: 0; }
+  .body-small { font-size: 12px; line-height: 16px; letter-spacing: .4px; margin: 0; }
+  .label-large { font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: .1px; }
+  .label-medium { font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: .5px; }
+
+  a { color: var(--md-primary); text-underline-offset: 3px; }
+
+  .hero { margin-bottom: 40px; }
+  .role { color: var(--md-on-surface-variant); margin: 0 0 24px; }
+  .intro { color: var(--md-on-surface); max-width: 40rem; }
+
+  .section-title { color: var(--md-on-surface-variant); margin: 40px 0 16px; }
+
+  .card {
+    display: block; position: relative; overflow: hidden;
+    background: var(--md-surface-container-low); color: inherit; text-decoration: none;
+    border-radius: var(--md-shape-lg); padding: 24px;
+    box-shadow: var(--md-elev-1); transition: box-shadow .2s ease, background .2s ease;
+    margin: 0 0 16px;
+  }
+  .card::after {
+    content: ""; position: absolute; inset: 0; background: var(--md-on-surface);
+    opacity: 0; transition: opacity .15s ease; pointer-events: none;
+  }
+  .card:hover { box-shadow: var(--md-elev-2); background: var(--md-surface-container); }
+  .card:hover::after { opacity: .08; }
+  .card:focus-visible { outline: 3px solid var(--md-secondary); outline-offset: 2px; }
+  .card > * { position: relative; z-index: 1; }
+  .card .meta { color: var(--md-on-surface-variant); margin: 4px 0 16px; }
+  .card .line { color: var(--md-on-surface); margin: 0 0 16px; }
+  .card .go { color: var(--md-primary); display: inline-block; }
+
+  .thumbs { display: flex; gap: 8px; margin: 0 0 16px; }
+  .thumbs img { width: 80px; height: auto; border-radius: var(--md-shape-md); border: 1px solid var(--md-outline-variant); display: block; }
+
+  .btn-filled {
+    display: inline-flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+    height: 56px; padding: 0 24px; border-radius: var(--md-shape-xl);
+    background: var(--md-primary); color: var(--md-on-primary); text-decoration: none;
+    font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: .1px;
+  }
+  .btn-filled::after {
+    content: ""; position: absolute; inset: 0; background: var(--md-on-primary);
+    opacity: 0; transition: opacity .15s ease;
+  }
+  .btn-filled:hover::after { opacity: .08; }
+  .btn-filled:focus-visible { outline: 3px solid var(--md-secondary); outline-offset: 2px; }
+  .btn-filled:focus-visible::after { opacity: .10; }
+  .btn-filled:active::after { opacity: .10; }
+
+  .panel {
+    background: var(--md-surface-container); border-radius: var(--md-shape-xl);
+    padding: 24px; margin: 24px 0 0; box-shadow: var(--md-elev-1);
+  }
+  .panel .specs { color: var(--md-on-surface-variant); margin: 0 0 24px; }
+  .hash { margin: 24px 0 0; color: var(--md-on-surface-variant); }
+  .hash code {
+    display: block; margin-top: 8px; padding: 8px 12px;
+    font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px; line-height: 20px; letter-spacing: .4px;
+    background: var(--md-surface-container-high); color: var(--md-on-surface);
+    border-radius: var(--md-shape-md); word-break: break-all;
+  }
+  .after { color: var(--md-on-surface-variant); margin: 16px 0 0; }
+
+  .versions { list-style: none; margin: 0; padding: 0; }
+  .versions > li {
+    background: var(--md-surface-container-low); border-radius: var(--md-shape-lg);
+    padding: 24px; box-shadow: var(--md-elev-1); margin-bottom: 16px;
+  }
+  .v-head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px; }
+  .v-date { color: var(--md-on-surface-variant); }
+  .versions p { margin: 0 0 16px; }
+  .versions .v-links { margin: 0; color: var(--md-on-surface-variant); }
+
+  .shots { display: flex; gap: 16px; flex-wrap: wrap; margin: 0; }
+  .shots figure { margin: 0; width: calc(50% - 8px); min-width: 160px; }
+  .shots img { width: 100%; height: auto; display: block; border-radius: var(--md-shape-md); border: 1px solid var(--md-outline-variant); }
+  .shots figcaption { color: var(--md-on-surface-variant); margin-top: 8px; }
+
+  ul.facts { margin: 0; padding-left: 20px; }
+  ul.facts li { margin-bottom: 8px; }
+
+  .about { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+  .about .text { flex: 1 1 320px; min-width: 240px; }
+  .about .text p { margin: 0 0 16px; }
+  .portrait {
+    width: 120px; height: 120px; flex: 0 0 auto; border-radius: var(--md-shape-xl);
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    color: var(--md-on-surface-variant); background: var(--md-surface-container-high);
+    border: 1px dashed var(--md-outline); padding: 8px;
+  }
+  ul.social { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 24px; padding: 0; margin: 8px 0 0; }
+
+  .back { display: inline-block; color: var(--md-on-surface-variant); text-decoration: none; margin-bottom: 24px; padding: 8px 12px 8px 0; }
+  .back:hover { color: var(--md-primary); }
+
+  footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--md-outline-variant); color: var(--md-on-surface-variant); }
+  footer a { color: var(--md-on-surface-variant); }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <a class="back" href="/">&larr; Ziad Yahya</a>
+<div class="page">
+  <a class="label-large back" href="/">&larr; Ziad Yahya</a>
 
-  <h1>LOADERS</h1>
-  <p class="meta">Android app &middot; Kotlin, Jetpack Compose &middot; yt-dlp and FFmpeg &middot; GPL-3.0-or-later</p>
+  <header class="hero">
+    <h1 class="display-small">LOADERS</h1>
+    <p class="label-medium role">Android app &middot; Kotlin, Jetpack Compose &middot; yt-dlp and FFmpeg &middot; GPL-3.0-or-later</p>
+  </header>
 
-  <p class="body">LOADERS saves video and audio from a link, on the phone. Paste a link, see the formats the source actually returns, pick one, and keep the file. Extraction runs on the device through yt-dlp and FFmpeg bundled with the app. No account, no backend, no analytics.</p>
-  <p class="body">The format sheet lists what the source returned for that link: resolution, frame rate, codec, container and approximate size. Split video and audio tracks are muxed with FFmpeg, and the finished file is checked for a video and an audio track before the download counts as complete. Downloads continue in a foreground service you can pause, resume or cancel, and a failed merge keeps its temporary files so it can be retried. The yt-dlp engine updates from its official releases, checked against the published SHA-256 and rolled back if a new version fails a health check.</p>
+  <main>
+    <p class="body-large" style="margin-bottom:16px">LOADERS saves video and audio from a link, on the phone. Paste a link, see the formats the source actually returns, pick one, and keep the file. Extraction runs on the device through yt-dlp and FFmpeg bundled with the app. No account, no backend, no analytics.</p>
+    <p class="body-large">The format sheet lists what the source returned for that link: resolution, frame rate, codec, container and approximate size. Split video and audio tracks are muxed with FFmpeg, and the finished file is checked for a video and an audio track before the download counts as complete. Downloads continue in a foreground service you can pause, resume or cancel, and a failed merge keeps its temporary files so it can be retried. The yt-dlp engine updates from its official releases, checked against the published SHA-256 and rolled back if a new version fails a health check.</p>
 
-  <div class="download">
-    <p class="specs">Version 1.0.0 &middot; released 18 December 2026 &middot; 110 MB &middot; Android 7.0 (API 24) or newer &middot; arm64-v8a or x86_64</p>
-    <a class="btn" href="https://github.com/ziad-developer-test/loaders-media-collector/releases/latest/download/app-release.apk">Download app-release.apk</a>
-    <p class="hash">SHA-256 of <code style="display:inline;font-size:.8rem">app-release.apk</code>
-      <code>dc037fb8599dce564ebdb7e5be9389d882274fd2d68767bcb496221282223515</code>
-    </p>
-    <p class="after">Check it with <code>sha256sum app-release.apk</code> before installing.<br>
-      VirusTotal: <a href="https://www.virustotal.com/gui/file/dc037fb8599dce564ebdb7e5be9389d882274fd2d68767bcb496221282223515">0 of 57 engines</a> &middot;
-      All releases and release notes: <a href="https://github.com/ziad-developer-test/loaders-media-collector/releases">github.com/ziad-developer-test/loaders-media-collector/releases</a></p>
-  </div>
+    <div class="panel">
+      <p class="body-medium specs">Version 1.0.0 &middot; released 18 December 2026 &middot; 110 MB &middot; Android 7.0 (API 24) or newer &middot; arm64-v8a or x86_64</p>
+      <a class="btn-filled" href="https://github.com/ziad-developer-test/loaders-media-collector/releases/latest/download/app-release.apk">Download app-release.apk</a>
+      <p class="body-small hash">SHA-256 of app-release.apk
+        <code>dc037fb8599dce564ebdb7e5be9389d882274fd2d68767bcb496221282223515</code>
+      </p>
+      <p class="body-medium after">Check it with <code>sha256sum app-release.apk</code> before installing.<br>
+        VirusTotal: <a href="https://www.virustotal.com/gui/file/dc037fb8599dce564ebdb7e5be9389d882274fd2d68767bcb496221282223515">0 of 57 engines</a> &middot;
+        All releases and release notes: <a href="https://github.com/ziad-developer-test/loaders-media-collector/releases">github.com/ziad-developer-test/loaders-media-collector/releases</a></p>
+    </div>
 
-  <h2>Version history</h2>
-  <ol class="versions">
-    <li>
-      <div class="v-head"><strong>1.0.0</strong> <span class="v-date">18 December 2026</span></div>
-      <p>First release. Formats come from the source itself, split video and audio tracks are merged with FFmpeg and the finished file is checked before a download counts as complete, downloads keep running in the background, and the yt-dlp engine updates with a SHA-256 check and rollback. Ships with a library, an in-app browser, and an Arabic and English interface with full RTL layout.</p>
-      <p class="v-links"><a href="https://github.com/ziad-developer-test/loaders-media-collector/releases/tag/v1.0.0">Release notes for 1.0.0</a> &middot; <a href="https://github.com/ziad-developer-test/loaders-media-collector/releases/latest/download/app-release.apk">app-release.apk</a></p>
-    </li>
-    <!-- New versions: add one <li> here, newest first, with the same v-head / p / v-links shape. -->
-  </ol>
+    <h2 class="title-small section-title">Version history</h2>
+    <ol class="versions">
+      <li>
+        <div class="v-head"><span class="title-medium">1.0.0</span> <span class="body-medium v-date">18 December 2026</span></div>
+        <p class="body-medium">First release. Formats come from the source itself, split video and audio tracks are merged with FFmpeg and the finished file is checked before a download counts as complete, downloads keep running in the background, and the yt-dlp engine updates with a SHA-256 check and rollback. Ships with a library, an in-app browser, and an Arabic and English interface with full RTL layout.</p>
+        <p class="body-medium v-links"><a href="https://github.com/ziad-developer-test/loaders-media-collector/releases/tag/v1.0.0">Release notes for 1.0.0</a> &middot; <a href="https://github.com/ziad-developer-test/loaders-media-collector/releases/latest/download/app-release.apk">app-release.apk</a></p>
+      </li>
+      <!-- New versions: add one <li> here, newest first, with the same v-head / p / v-links shape. -->
+    </ol>
 
-  <h2>Screenshots</h2>
-  <div class="shots">
-    <figure>
-      <img src="https://raw.githubusercontent.com/ziad-developer-test/loaders-media-collector/main/docs/screenshot-home-engine.png" alt="LOADERS home screen showing engine status and a media URL field" loading="lazy">
-      <figcaption>Home screen, engine ready, media URL field.</figcaption>
-    </figure>
-    <figure>
-      <img src="https://raw.githubusercontent.com/ziad-developer-test/loaders-media-collector/main/docs/screenshot-home-browser.png" alt="LOADERS home screen with search and the in-app browser" loading="lazy">
-      <figcaption>Home screen with search and the in-app browser.</figcaption>
-    </figure>
-  </div>
+    <h2 class="title-small section-title">Screenshots</h2>
+    <div class="shots">
+      <figure>
+        <img src="https://raw.githubusercontent.com/ziad-developer-test/loaders-media-collector/main/docs/screenshot-home-engine.png" alt="LOADERS home screen showing engine status and a media URL field" loading="lazy">
+        <figcaption class="body-small">Home screen, engine ready, media URL field.</figcaption>
+      </figure>
+      <figure>
+        <img src="https://raw.githubusercontent.com/ziad-developer-test/loaders-media-collector/main/docs/screenshot-home-browser.png" alt="LOADERS home screen with search and the in-app browser" loading="lazy">
+        <figcaption class="body-small">Home screen with search and the in-app browser.</figcaption>
+      </figure>
+    </div>
 
-  <h2>What 1.0.0 does</h2>
-  <ul class="facts">
-    <li>Formats come from the source: resolution, frame rate, codec, container and approximate size, with best available, best MP4, audio only, or a manual pick from the real list.</li>
-    <li>Separate video and audio tracks are merged with FFmpeg, and the finished file is checked before the download counts as complete.</li>
-    <li>Background downloads with pause, resume, cancel and retry from the notification; partial downloads resume when the source supports it.</li>
-    <li>Library with search and sort by date, name or size, plus open, share and save a copy.</li>
-    <li>In-app browser with tabs, bookmarks, history, JavaScript and cookie switches, and a private tab.</li>
-    <li>Arabic and English interface with full RTL layout, and light, dark or system theme.</li>
-  </ul>
+    <h2 class="title-small section-title">What 1.0.0 does</h2>
+    <ul class="facts body-large">
+      <li>Formats come from the source: resolution, frame rate, codec, container and approximate size, with best available, best MP4, audio only, or a manual pick from the real list.</li>
+      <li>Separate video and audio tracks are merged with FFmpeg, and the finished file is checked before the download counts as complete.</li>
+      <li>Background downloads with pause, resume, cancel and retry from the notification; partial downloads resume when the source supports it.</li>
+      <li>Library with search and sort by date, name or size, plus open, share and save a copy.</li>
+      <li>In-app browser with tabs, bookmarks, history, JavaScript and cookie switches, and a private tab.</li>
+      <li>Arabic and English interface with full RTL layout, and light, dark or system theme.</li>
+    </ul>
 
-  <h2>Source and licence</h2>
-  <p class="body">LOADERS is free software under the GNU General Public License v3.0 or later. The full source is at <a href="https://github.com/ziad-developer-test/loaders-media-collector">github.com/ziad-developer-test/loaders-media-collector</a>.</p>
+    <h2 class="title-small section-title">Source and licence</h2>
+    <p class="body-large">LOADERS is free software under the GNU General Public License v3.0 or later. The full source is at <a href="https://github.com/ziad-developer-test/loaders-media-collector">github.com/ziad-developer-test/loaders-media-collector</a>.</p>
+  </main>
 
   <footer>
-    <p><a href="/">&larr; Back to the site</a> &middot; <a href="https://github.com/ziad-developer-test/loaders-media-collector/releases">Releases</a> &middot; <a href="https://github.com/ziad-developer-test">github.com/ziad-developer-test</a></p>
+    <p class="body-medium"><a href="/">&larr; Back to the site</a> &middot; <a href="https://github.com/ziad-developer-test/loaders-media-collector/releases">Releases</a> &middot; <a href="https://github.com/ziad-developer-test">github.com/ziad-developer-test</a></p>
   </footer>
 </div>
 </body>
