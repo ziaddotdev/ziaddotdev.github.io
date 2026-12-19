@@ -38,17 +38,17 @@
    live here next to the other shared pieces. The badge shows what GitHub
    reports about the repo's latest commit, and the panel it opens shows the
    commit and GitHub's verdict in place: nothing links out. */
-  .verify { display: inline-flex; align-items: center; flex: 0 0 auto; width: 0; height: 24px; }
-  .verify.is-on { width: 24px; }
+  .verify { display: inline-flex; align-items: center; flex: 0 0 auto; width: 0; height: 32px; }
+  .verify.is-on { width: 32px; }
   .verify-badge {
     display: inline-flex; align-items: center; justify-content: center;
     position: relative; z-index: 1;
-    width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer;
+    width: 32px; height: 32px; padding: 0; border: 0; background: none; cursor: pointer;
     border-radius: var(--md-shape-full); color: var(--md-primary);
   }
   .verify-badge.is-no { color: var(--md-on-surface-variant); }
   .verify-badge:hover, .verify-badge:focus-visible { background: var(--md-surface-container-high); }
-  .verify-badge .ms { font-size: 18px; transform: translateY(-1px); }
+  .verify-badge .ms { font-size: 24px; }
 
   .verify-panel {
     position: relative; z-index: 1;
