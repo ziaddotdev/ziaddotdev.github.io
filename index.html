@@ -112,7 +112,7 @@
     font-size: 16px; line-height: 24px; letter-spacing: .5px;
     -webkit-font-smoothing: antialiased;
   }
-  .page { max-width: 840px; margin: 0 auto; padding: 48px 24px 64px; }
+  .page { max-width: 720px; margin: 0 auto; padding: 40px 24px 56px; }
 
   .display-small { font-size: 36px; line-height: 44px; font-weight: 400; letter-spacing: 0; margin: 0 0 8px; }
   .headline-small { font-size: 24px; line-height: 32px; font-weight: 400; letter-spacing: 0; margin: 0 0 8px; }
@@ -141,16 +141,17 @@
   .ms-24 { font-size: 24px; vertical-align: 0; }
   .ms-32 { font-size: 32px; vertical-align: 0; }
   .with-icon { display: inline-flex; align-items: center; gap: 8px; }
+  .with-icon .ms { font-size: 18px; }
   .title-row { display: flex; align-items: center; gap: 8px; }
   .app-icon { width: 24px; height: 24px; display: block; }
   .app-icon-lg { width: 40px; height: 40px; display: block; }
   .section-title.with-icon { margin-top: 40px; }
 
-  .hero { margin-bottom: 40px; }
+  .hero { margin-bottom: 32px; }
   .role { color: var(--md-on-surface-variant); margin: 0 0 24px; }
   .intro { color: var(--md-on-surface); max-width: 40rem; }
 
-  .section-title { color: var(--md-on-surface-variant); margin: 40px 0 16px; }
+  .section-title { color: var(--md-on-surface-variant); font-size: 16px; line-height: 24px; margin: 32px 0 12px; }
 
   .card {
     display: block; position: relative; overflow: hidden;
@@ -167,15 +168,15 @@
   .card:hover::after { opacity: .08; }
   .card:focus-visible { outline: 3px solid var(--md-secondary); outline-offset: 2px; }
   .card > * { position: relative; z-index: 1; }
-  .card .meta { color: var(--md-on-surface-variant); margin: 4px 0 6px; }
-  .card .line { color: var(--md-on-surface); margin: 0 0 16px; }
+  .card .meta { color: var(--md-on-surface-variant); margin: 6px 0 2px; }
+  .card .line { color: var(--md-on-surface); font-size: 16px; line-height: 24px; letter-spacing: .25px; margin: 0 0 16px; }
   .card .go { color: var(--md-primary); display: inline-flex; align-items: center; gap: 8px; }
   .card .specs-row { color: var(--md-on-surface-variant); margin: 0 0 16px; }
   .card-points { margin: 0 0 16px; padding-left: 20px; color: var(--md-on-surface); }
   .card-points li { font-size: 14px; line-height: 20px; letter-spacing: .25px; margin-bottom: 4px; }
 
   .thumbs { display: flex; gap: 8px; margin: 0 0 16px; }
-  .thumbs img { width: 80px; height: auto; border-radius: var(--md-shape-md); border: 1px solid var(--md-outline-variant); display: block; }
+  .thumbs img { width: 156px; height: auto; border-radius: var(--md-shape-md); border: 1px solid var(--md-outline-variant); display: block; }
 
   .btn-filled {
     display: inline-flex; align-items: center; justify-content: center;
@@ -226,7 +227,11 @@
   ul.facts { margin: 0; padding-left: 20px; }
   ul.facts li { margin-bottom: 8px; }
 
-  .about { display: flex; gap: 32px; align-items: flex-start; flex-wrap: wrap; }
+  .about {
+    display: flex; gap: 32px; align-items: flex-start; flex-wrap: wrap;
+    background: var(--md-surface-container-low); border-radius: var(--md-shape-lg);
+    padding: 24px; box-shadow: var(--md-elev-1);
+  }
   .about .side { flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
   .about picture { display: block; }
   .portrait {
@@ -241,8 +246,8 @@
     color: var(--md-on-surface-variant); text-decoration: none;
   }
   .icon-btn:hover, .icon-btn:focus-visible { color: var(--md-primary); background: var(--md-surface-container); }
-  .brand-mark { display: block; width: 24px; height: 24px; fill: currentColor; }
-  .brand-mark.ipn { width: 22px; height: 18px; }
+  .brand-mark { display: block; width: 22px; height: 22px; fill: currentColor; }
+  .brand-mark.ipn { width: 26px; height: 21px; }
   .about .text { flex: 1 1 320px; min-width: 240px; }
   .about .text p { margin: 0 0 16px; }
 
@@ -250,9 +255,9 @@
     .about { gap: 16px; }
     .about .side { flex-direction: row; align-items: center; gap: 8px; }
     .portrait { width: 96px; height: 96px; }
-    .icon-btn { width: 36px; height: 36px; }
+    .icon-btn { width: 40px; height: 40px; }
     .brand-mark { width: 20px; height: 20px; }
-    .brand-mark.ipn { width: 20px; height: 16px; }
+    .brand-mark.ipn { width: 24px; height: 19px; }
   }
 
   .back { display: inline-block; color: var(--md-on-surface-variant); text-decoration: none; margin-bottom: 24px; padding: 8px 12px 8px 0; }
