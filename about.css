@@ -48,7 +48,7 @@
   }
   .verify-badge.is-no { color: var(--md-on-surface-variant); }
   .verify-badge:hover, .verify-badge:focus-visible { background: var(--md-surface-container-high); }
-  .verify-badge .ms { font-size: 18px; }
+  .verify-badge .ms { font-size: 18px; transform: translateY(-1px); }
 
   .verify-panel {
     position: relative; z-index: 1;
