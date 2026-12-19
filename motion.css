@@ -41,12 +41,13 @@
   transition:
     box-shadow var(--md-motion-duration-short4) var(--md-motion-easing-standard),
     background-color var(--md-motion-duration-short4) var(--md-motion-easing-standard),
-    transform var(--md-motion-duration-medium1) var(--md-motion-easing-emphasized-decelerate);
+    translate var(--md-motion-duration-medium1) var(--md-motion-easing-emphasized-decelerate);
 }
+/* translate, not transform: the reveal owns transform on these cards. */
 .card:hover,
-.card:focus-visible { transform: translateY(-2px); }
+.card:focus-visible { translate: 0 -2px; }
 .card:active {
-  transform: translateY(0);
+  translate: 0 0;
   transition-duration: var(--md-motion-duration-short2);
 }
 
@@ -110,6 +111,7 @@
     transition:
       opacity var(--md-motion-duration-medium2) var(--md-motion-easing-standard-decelerate),
       transform var(--md-motion-duration-medium2) var(--md-motion-easing-emphasized-decelerate),
+      translate var(--md-motion-duration-medium1) var(--md-motion-easing-emphasized-decelerate),
       box-shadow var(--md-motion-duration-short4) var(--md-motion-easing-standard),
       background-color var(--md-motion-duration-short4) var(--md-motion-easing-standard);
   }
@@ -142,6 +144,7 @@ html.leaving body {
     transition-duration: 1ms !important;
   }
   html.js .reveal { opacity: 1 !important; transform: none !important; }
+  .card:hover, .card:focus-visible, .card:active { translate: none !important; }
   .card:hover, .card:focus-visible, .card:active,
   .icon-btn:hover, .icon-btn:focus-visible, .icon-btn:active,
   .btn-filled:active, .btn-tonal:active,
