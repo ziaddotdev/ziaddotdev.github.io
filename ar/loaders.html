@@ -267,6 +267,9 @@
   [dir="rtl"] .title-medium, [dir="rtl"] .headline-small, [dir="rtl"] .display-small { letter-spacing: 0; }
   [dir="rtl"] .ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
   .si { white-space: nowrap; }
+  [dir="rtl"] ul.card-points, [dir="rtl"] ul.facts { list-style: none; padding-left: 0; padding-right: 0; }
+  [dir="rtl"] ul.card-points > li, [dir="rtl"] ul.facts > li { position: relative; padding-right: 1.4em; }
+  [dir="rtl"] ul.card-points > li::before, [dir="rtl"] ul.facts > li::before { content: "\2022"; position: absolute; right: 0; top: 0; }
   [dir="rtl"] ul.social-icons { margin: 0 -8px 0 0; }
   [dir="rtl"] .go .ms, [dir="rtl"] .back .ms { transform: scaleX(-1); }
   [dir="rtl"] .inline-icon .ms { margin-right: 0; margin-left: 6px; }
