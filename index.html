@@ -3,35 +3,113 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ziad Yahya</title>
-<meta name="description" content="Ziad Yahya - developer. Projects on GitHub.">
+<title>Ziad Yahya - Android developer</title>
+<meta name="description" content="Ziad Yahya builds Android apps in Kotlin. LOADERS, a media downloader that runs yt-dlp and FFmpeg on the phone, and ytdlp-android-kit.">
 <style>
-  :root { color-scheme: light dark; }
+  :root {
+    --bg: #fbfbfa; --ink: #16161a; --muted: #5c5c66; --line: #e3e3df;
+    --card: #ffffff; --accent: #1b5e20; --accent-ink: #ffffff; --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0f0f12; --ink: #f1f1f4; --muted: #a2a2ae; --line: #26262e; --card: #15151a; --accent: #4caf50; --accent-ink: #0b140b; }
+  }
   * { box-sizing: border-box; }
-  body { margin: 0; min-height: 100vh; display: grid; place-items: center;
-         font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-         background: #0e0e11; color: #f2f2f5; }
-  main { width: 100%; max-width: 34rem; padding: 3rem 1.5rem; }
-  h1 { font-size: clamp(2rem, 6vw, 2.75rem); margin: 0 0 .5rem; letter-spacing: -.02em; }
-  p.lede { line-height: 1.6; color: #b9b9c6; margin: 0 0 2rem; }
-  ul { list-style: none; padding: 0; margin: 0 0 2rem; display: grid; gap: .6rem; }
-  li a { display: block; padding: .85rem 1rem; border: 1px solid #2a2a33; border-radius: .7rem;
-         color: #f2f2f5; text-decoration: none; transition: background .15s, border-color .15s; }
-  li a:hover { border-color: #4b4b5a; background: #16161b; }
-  footer { font-size: .9rem; }
-  footer a { color: #b9b9c6; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.65 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 46rem; margin: 0 auto; padding: 4.5rem 1.5rem 4rem; }
+  a { text-underline-offset: 2px; }
+  header { margin-bottom: 2.5rem; }
+  h1 { font-size: clamp(2.1rem, 5.5vw, 2.9rem); line-height: 1.1; letter-spacing: -.025em; margin: 0 0 .9rem; }
+  .role { color: var(--muted); margin: 0 0 1.6rem; }
+  .intro { font-size: 1.05rem; margin: 0; max-width: 38rem; }
+
+  .download {
+    background: var(--card); border: 1px solid var(--line); border-radius: .9rem;
+    padding: 1.6rem; margin: 0 0 3rem;
+  }
+  .download .kicker { font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 .55rem; }
+  .download h2 { margin: 0 0 .35rem; font-size: 1.35rem; letter-spacing: -.015em; }
+  .download .specs { margin: 0 0 1.15rem; color: var(--muted); font-size: .93rem; }
+  .btn {
+    display: inline-block; background: var(--accent); color: var(--accent-ink);
+    font-weight: 600; text-decoration: none; padding: .8rem 1.4rem; border-radius: .55rem;
+    font-size: 1rem;
+  }
+  .btn:hover { filter: brightness(1.08); }
+  .after { margin: 1.1rem 0 0; font-size: .9rem; color: var(--muted); }
+  .after a { color: var(--ink); }
+  .hash { margin: .9rem 0 0; font-size: .82rem; color: var(--muted); }
+  .hash code {
+    display: block; margin-top: .35rem; font-family: var(--mono); font-size: .78rem;
+    color: var(--ink); word-break: break-all; line-height: 1.5;
+  }
+
+  h3.section { font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin: 0 0 1.4rem; }
+  .project { border-top: 1px solid var(--line); padding: 1.8rem 0; }
+  .project:last-of-type { border-bottom: 1px solid var(--line); }
+  .project h4 { margin: 0 0 .2rem; font-size: 1.2rem; letter-spacing: -.01em; }
+  .project h4 a { color: inherit; text-decoration: none; }
+  .project h4 a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .meta { color: var(--muted); font-size: .86rem; margin: 0 0 .85rem; }
+  .project p.body { margin: 0 0 1rem; }
+  .shots { display: flex; gap: .8rem; flex-wrap: wrap; margin: 1.1rem 0 0; }
+  .shots img { width: calc(50% - .4rem); min-width: 9rem; max-width: 13rem; border: 1px solid var(--line); border-radius: .6rem; height: auto; }
+  .links { font-size: .9rem; color: var(--muted); margin: .4rem 0 0; }
+  .links a { color: var(--ink); }
+  footer { margin-top: 3rem; color: var(--muted); font-size: .95rem; }
+  footer a { color: var(--ink); }
 </style>
 </head>
 <body>
-<main>
-  <h1>Ziad Yahya</h1>
-  <p class="lede">Developer in Cairo. I build small tools and apps.</p>
-  <ul>
-    <li><a href="https://github.com/ziad-developer-test/LOADERS">LOADERS</a></li>
-    <li><a href="https://github.com/ziad-developer-test/ytdlp-android-kit">ytdlp-android-kit</a></li>
-    <li><a href="https://github.com/ziad-developer-test/paletto">paletto</a></li>
-  </ul>
-  <footer><a href="https://github.com/ziad-developer-test">github.com/ziad-developer-test</a></footer>
-</main>
+<div class="wrap">
+  <header>
+    <h1>Ziad Yahya</h1>
+    <p class="role">Android developer, Cairo</p>
+    <p class="intro">I build Android apps in Kotlin. Most of what I work on is getting media off the web and onto the phone properly: showing the formats a source actually returns, keeping downloads alive when the app goes to the background, and running an extractor engine that can be updated and rolled back without shipping a new build.</p>
+  </header>
+
+  <section class="download">
+    <p class="kicker">Download</p>
+    <h2>LOADERS 1.0.0 for Android</h2>
+    <p class="specs">Version 1.0.0 &middot; released 18 December 2026 &middot; 110 MB &middot; Android 7.0 (API 24) or newer &middot; arm64-v8a or x86_64</p>
+    <a class="btn" href="https://github.com/ziad-developer-test/loaders-media-collector/releases/latest/download/app-release.apk">Download app-release.apk</a>
+    <p class="hash">SHA-256 of <code style="display:inline;font-size:.8rem">app-release.apk</code>
+      <code>dc037fb8599dce564ebdb7e5be9389d882274fd2d68767bcb496221282223515</code>
+    </p>
+    <p class="after">Check it with <code>sha256sum app-release.apk</code> before installing.<br>
+      VirusTotal: <a href="https://www.virustotal.com/gui/file/dc037fb8599dce564ebdb7e5be9389d882274fd2d68767bcb496221282223515">0 of 57 engines</a> &middot;
+      All releases and release notes: <a href="https://github.com/ziad-developer-test/loaders-media-collector/releases">github.com/ziad-developer-test/loaders-media-collector/releases</a></p>
+  </section>
+
+  <main>
+    <h3 class="section">Projects</h3>
+
+    <article class="project">
+      <h4><a href="https://github.com/ziad-developer-test/loaders-media-collector">LOADERS</a></h4>
+      <p class="meta">Android app &middot; Kotlin, Jetpack Compose &middot; yt-dlp and FFmpeg &middot; GPL-3.0-or-later</p>
+      <p class="body">Saves video and audio from a link. The format sheet lists what the source returned for that link: resolution, frame rate, codec, container and approximate size. Split video and audio tracks are muxed with FFmpeg and inspected before a download counts as finished, and downloads continue in a foreground service you can pause, resume or cancel. The yt-dlp engine updates from its official releases, checked against the published SHA-256 and rolled back if the new version fails a health check. No account, no backend, no analytics.</p>
+      <div class="shots">
+        <img src="https://raw.githubusercontent.com/ziad-developer-test/loaders-media-collector/main/docs/screenshot-home-engine.png" alt="LOADERS home screen showing engine status and a media URL field" loading="lazy">
+        <img src="https://raw.githubusercontent.com/ziad-developer-test/loaders-media-collector/main/docs/screenshot-home-browser.png" alt="LOADERS home screen with search and the in-app browser" loading="lazy">
+      </div>
+      <p class="links">Source and licence: <a href="https://github.com/ziad-developer-test/loaders-media-collector">github.com/ziad-developer-test/loaders-media-collector</a></p>
+    </article>
+
+    <article class="project">
+      <h4><a href="https://github.com/ziad-developer-test/ytdlp-android-kit">ytdlp-android-kit</a></h4>
+      <p class="meta">Android library &middot; Kotlin, CPython &middot; MIT</p>
+      <p class="body">A standalone Android library that runs yt-dlp as a child process on a CPython interpreter bundled with the app. The public API is initialize, extractInfo, download with a progress callback, and cancel. FFmpeg and ffprobe come from an LGPL build with the GPL components disabled.</p>
+      <p class="links">Source and licence: <a href="https://github.com/ziad-developer-test/ytdlp-android-kit">github.com/ziad-developer-test/ytdlp-android-kit</a></p>
+    </article>
+  </main>
+
+  <footer>
+    <p>Code and issues: <a href="https://github.com/ziad-developer-test">github.com/ziad-developer-test</a>. The fastest way to reach me is an issue or a pull request on either repository.</p>
+  </footer>
+</div>
 </body>
 </html>
