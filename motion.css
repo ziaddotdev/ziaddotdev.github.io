@@ -1,0 +1,141 @@
+/* Material 3 motion layer.
+   Easing and duration values are the published Material 3 tokens
+   (material-web tokens v0.192, md-sys-motion). No hand-picked curves.
+
+   Everything here is additive: transforms never take part in layout,
+   and every reveal is gated on html.js so the page is fully visible
+   with JavaScript off. */
+
+:root {
+  --md-motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --md-motion-easing-standard-decelerate: cubic-bezier(0, 0, 0, 1);
+  --md-motion-easing-standard-accelerate: cubic-bezier(0.3, 0, 1, 1);
+  --md-motion-easing-emphasized: cubic-bezier(0.2, 0, 0, 1);
+  --md-motion-easing-emphasized-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --md-motion-easing-emphasized-accelerate: cubic-bezier(0.3, 0, 0.8, 0.15);
+  --md-motion-duration-short1: 50ms;
+  --md-motion-duration-short2: 100ms;
+  --md-motion-duration-short3: 150ms;
+  --md-motion-duration-short4: 200ms;
+  --md-motion-duration-medium1: 250ms;
+  --md-motion-duration-medium2: 300ms;
+  --md-motion-duration-medium3: 350ms;
+  --md-motion-duration-medium4: 400ms;
+  --md-motion-duration-long1: 450ms;
+  --md-motion-duration-long2: 500ms;
+
+  /* +1 in left-to-right, -1 in right-to-left: used for directional nudges
+     so the arrow moves with the reading direction, not against it. */
+  --md-motion-dir: 1;
+}
+
+[dir="rtl"] { --md-motion-dir: -1; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  @view-transition { navigation: auto; }
+}
+
+/* Cards: elevation and a 2px lift on hover and keyboard focus. */
+.card {
+  transition:
+    box-shadow var(--md-motion-duration-short4) var(--md-motion-easing-standard),
+    background-color var(--md-motion-duration-short4) var(--md-motion-easing-standard),
+    transform var(--md-motion-duration-medium1) var(--md-motion-easing-emphasized-decelerate);
+}
+.card:hover,
+.card:focus-visible { transform: translateY(-2px); }
+.card:active {
+  transform: translateY(0);
+  transition-duration: var(--md-motion-duration-short2);
+}
+
+/* The "go" arrow slides a little in the reading direction. */
+.go .ms,
+.with-icon .ms,
+.back .ms {
+  transition: transform var(--md-motion-duration-short3) var(--md-motion-easing-emphasized-decelerate);
+}
+.card:hover .go .ms,
+.card:focus-visible .go .ms { transform: translateX(calc(3px * var(--md-motion-dir))); }
+.back:hover .ms { transform: translateX(calc(-3px * var(--md-motion-dir))); }
+.with-icon:hover .ms { transform: scale(1.08); }
+
+/* Icon row: the mark grows inside its own target, the target keeps its size. */
+.brand-mark,
+.app-icon,
+.app-icon-lg {
+  transition: transform var(--md-motion-duration-short3) var(--md-motion-easing-emphasized-decelerate);
+}
+.icon-btn {
+  transition:
+    color var(--md-motion-duration-short3) var(--md-motion-easing-standard),
+    background-color var(--md-motion-duration-short3) var(--md-motion-easing-standard),
+    transform var(--md-motion-duration-short4) var(--md-motion-easing-emphasized-decelerate);
+}
+.icon-btn:hover .brand-mark,
+.icon-btn:focus-visible .brand-mark { transform: scale(1.08); }
+.icon-btn:active { transform: scale(0.94); }
+.card:hover .app-icon { transform: scale(1.05); }
+
+/* Buttons: press state, and the state layer already in each page. */
+.btn-filled,
+.btn-tonal {
+  transition:
+    box-shadow var(--md-motion-duration-short4) var(--md-motion-easing-standard),
+    filter var(--md-motion-duration-short3) var(--md-motion-easing-standard),
+    transform var(--md-motion-duration-short2) var(--md-motion-easing-standard-accelerate);
+}
+.btn-filled:active,
+.btn-tonal:active { transform: scale(0.98); }
+.btn-filled::after,
+.btn-tonal::after { transition: opacity var(--md-motion-duration-short3) var(--md-motion-easing-standard); }
+
+/* Section reveals. Hidden only when the head script has set html.js. */
+@media (prefers-reduced-motion: no-preference) {
+  html.js .reveal {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  html.js .reveal.is-in {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity var(--md-motion-duration-medium2) var(--md-motion-easing-standard-decelerate),
+      transform var(--md-motion-duration-medium3) var(--md-motion-easing-emphasized-decelerate);
+  }
+
+  /* One restrained hero entrance, staggered by 40ms. */
+  html.js .hero > * {
+    animation: md-hero-in var(--md-motion-duration-medium4) var(--md-motion-easing-emphasized-decelerate) both;
+  }
+  html.js .hero > :nth-child(2) { animation-delay: 40ms; }
+  html.js .hero > :nth-child(3) { animation-delay: 80ms; }
+  html.js .hero > :nth-child(4) { animation-delay: 120ms; }
+}
+
+@keyframes md-hero-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Leaving a page: a short fade, never a block. */
+html.leaving body {
+  opacity: 0;
+  transition: opacity var(--md-motion-duration-short3) var(--md-motion-easing-standard-accelerate);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+  html.js .reveal { opacity: 1 !important; transform: none !important; }
+  .card:hover, .card:focus-visible, .card:active,
+  .icon-btn:hover, .icon-btn:focus-visible, .icon-btn:active,
+  .btn-filled:active, .btn-tonal:active,
+  .card:hover .go .ms, .card:hover .app-icon,
+  .icon-btn:hover .brand-mark, .with-icon:hover .ms, .back:hover .ms { transform: none !important; }
+}

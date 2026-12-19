@@ -266,6 +266,8 @@
   footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--md-outline-variant); color: var(--md-on-surface-variant); }
   footer a { color: var(--md-on-surface-variant); }
 </style>
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="/motion.css">
 </head>
 <body>
 <div class="page">
@@ -284,7 +286,7 @@
     <p class="body-large" style="margin-bottom:16px">LOADERS saves video and audio from a link, on the phone. Paste a link, see the formats the source actually returns, pick one, and keep the file. Extraction runs on the device through yt-dlp and FFmpeg bundled with the app. No account, no backend, no analytics.</p>
     <p class="body-large">The format sheet lists what the source returned for that link: resolution, frame rate, codec, container and approximate size. Split video and audio tracks are muxed with FFmpeg, and the finished file is checked for a video and an audio track before the download counts as complete. Downloads continue in a foreground service you can pause, resume or cancel, and a failed merge keeps its temporary files so it can be retried. The yt-dlp engine updates from its official releases, checked against the published SHA-256 and rolled back if a new version fails a health check.</p>
 
-    <div class="panel">
+    <div class="panel reveal">
       <p class="body-medium specs">Version 1.0.0 &middot; released 18 December 2026 &middot; 110 MB &middot; Android 7.0 (API 24) or newer &middot; arm64-v8a or x86_64</p>
       <p class="body-medium install"><strong>How to install:</strong> download the APK on your phone, open the file, and allow installs from this source when Android asks. Android 7.0 (API 24) or newer, arm64-v8a or x86_64.</p>
       <p class="body-medium after">Free software under GPL-3.0. The full source is in <a href="https://github.com/ziad-developer-test/loaders-media-collector">this repository</a>.</p>
@@ -297,7 +299,7 @@
         All releases and release notes: <a href="https://github.com/ziad-developer-test/loaders-media-collector/releases">github.com/ziad-developer-test/loaders-media-collector/releases</a></p>
     </div>
 
-    <h2 class="title-small section-title with-icon"><span class="ms" aria-hidden="true">history</span>Version history</h2>
+    <h2 class="title-small section-title with-icon reveal"><span class="ms" aria-hidden="true">history</span>Version history</h2>
     <ol class="versions" id="version-list" data-source="static">
       <li>
         <div class="v-head"><span class="title-medium">1.0.0</span> <span class="body-medium v-date">18 December 2026</span></div>
@@ -307,8 +309,8 @@
       <!-- New versions: add one <li> here, newest first, with the same v-head / p / v-links shape. -->
     </ol>
 
-    <h2 class="title-small section-title">Screenshots</h2>
-    <div class="shots">
+    <h2 class="title-small section-title reveal">Screenshots</h2>
+    <div class="shots reveal">
       <figure>
         <img src="https://raw.githubusercontent.com/ziad-developer-test/loaders-media-collector/main/docs/screenshot-home-engine.png" alt="LOADERS home screen showing engine status and a media URL field" loading="lazy">
         <figcaption class="body-small">Home screen, engine ready, media URL field.</figcaption>
@@ -319,7 +321,7 @@
       </figure>
     </div>
 
-    <h2 class="title-small section-title">What 1.0.0 does</h2>
+    <h2 class="title-small section-title reveal">What 1.0.0 does</h2>
     <ul class="facts body-large">
       <li>Formats come from the source: resolution, frame rate, codec, container and approximate size, with best available, best MP4, audio only, or a manual pick from the real list.</li>
       <li>Separate video and audio tracks are merged with FFmpeg, and the finished file is checked before the download counts as complete.</li>
@@ -329,7 +331,7 @@
       <li>Arabic and English interface with full RTL layout, and light, dark or system theme.</li>
     </ul>
 
-    <h2 class="title-small section-title with-icon"><span class="ms" aria-hidden="true">share</span>Share this release</h2>
+    <h2 class="title-small section-title with-icon reveal"><span class="ms" aria-hidden="true">share</span>Share this release</h2>
     <div class="share-panel" id="share-panel" hidden>
       <div class="share-actions">
         <button class="btn-tonal" type="button" id="card-single"><span class="ms ms-24" aria-hidden="true">image</span>Make a share card</button>
@@ -339,14 +341,15 @@
       <div class="share-grid" id="share-grid" hidden></div>
     </div>
 
-    <h2 class="title-small section-title">Source and licence</h2>
+    <h2 class="title-small section-title reveal">Source and licence</h2>
     <p class="body-large">LOADERS is free software under the GNU General Public License v3.0 or later. The full source is at <a class="inline-icon" href="https://github.com/ziad-developer-test/loaders-media-collector"><span class="ms" aria-hidden="true">code</span>github.com/ziad-developer-test/loaders-media-collector</a>.</p>
   </main>
 
-  <footer>
+  <footer class="reveal">
     <p class="body-medium"><a class="with-icon" href="/"><span class="ms" aria-hidden="true">arrow_back</span>Back to the site</a> &middot; <a class="with-icon" href="https://github.com/ziad-developer-test/loaders-media-collector/releases">Releases<span class="ms" aria-hidden="true">open_in_new</span></a> &middot; <a class="with-icon" href="https://github.com/ziad-developer-test">github.com/ziad-developer-test<span class="ms" aria-hidden="true">open_in_new</span></a></p>
   </footer>
 </div>
 <script src="cards.js" defer></script>
+<script src="/motion.js" defer></script>
 </body>
 </html>
