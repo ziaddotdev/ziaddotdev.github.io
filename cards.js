@@ -204,6 +204,10 @@
 
   function drawCard(spec, assets) {
     var W = 1200, H = 630, PAD = 72, PANEL = 380;
+    var showShot = !!(spec.screenshot && assets.shot);
+    var panelW = showShot ? PANEL : 0;
+    var textMax = showShot ? 620 : 820;
+
     var cv = document.createElement("canvas");
     cv.width = W;
     cv.height = H;
@@ -212,11 +216,10 @@
     ctx.fillStyle = C.surface;
     ctx.fillRect(0, 0, W, H);
 
-    var px = W - PANEL;
-    ctx.fillStyle = C.panel;
-    ctx.fillRect(px, 0, PANEL, H);
-
-    if (assets.shot) {
+    var px = W - panelW;
+    if (showShot) {
+      ctx.fillStyle = C.panel;
+      ctx.fillRect(px, 0, PANEL, H);
       var iw = 340;
       var ih = Math.round((iw * assets.shot.height) / assets.shot.width);
       var ix = px + Math.round((PANEL - iw) / 2);
@@ -256,16 +259,15 @@
     var bodyTop = 320;
     if (spec.bullets && spec.bullets.length) {
       var bullets = spec.bullets.slice(0, 3);
-      var area = 280;
-      var maxWidth = 640;
+      var area = 250;
       var chosen = null;
-      var sizes = [24, 23, 22, 21, 20];
+      var sizes = [26, 25, 24, 23, 22, 21, 20];
       for (var si = 0; si < sizes.length && !chosen; si++) {
         var size = sizes[si];
         ctx.font = '400 ' + size + 'px "Roboto Flex", Roboto, system-ui, sans-serif';
         var lineH = Math.round(size * 1.35);
         var gap = 16;
-        var blocks = bullets.map(function (b) { return wrapLines(ctx, b, maxWidth, 3); });
+        var blocks = bullets.map(function (b) { return wrapLines(ctx, b, textMax, 3); });
         var fits = blocks.every(function (bl) { return !bl.overflow; });
         var height = blocks.reduce(function (h, bl) { return h + bl.lines.length * lineH + gap; }, 0) - gap;
         if (fits && height <= area) chosen = { size: size, lineH: lineH, gap: gap, blocks: blocks };
@@ -277,10 +279,10 @@
         var gap2 = 16;
         var blocks2 = bullets.map(function (b) {
           var text = b;
-          var bl = wrapLines(ctx, text, maxWidth, 3);
+          var bl = wrapLines(ctx, text, textMax, 3);
           while (bl.overflow && text.length > 40) {
             text = shorten(text, text.length - 15);
-            bl = wrapLines(ctx, text, maxWidth, 3);
+            bl = wrapLines(ctx, text, textMax, 3);
           }
           return bl;
         });
@@ -312,12 +314,12 @@
       if (spec.keyLine) ctx.fillText(spec.keyLine, PAD, bodyTop + 110);
       if (spec.summary) {
         ctx.fillStyle = C.variant;
-        ctx.font = '400 20px "Roboto Flex", Roboto, system-ui, sans-serif';
-        var sum = wrapLines(ctx, spec.summary, 640, 3);
+        ctx.font = '400 22px "Roboto Flex", Roboto, system-ui, sans-serif';
+        var sum = wrapLines(ctx, spec.summary, textMax, 3);
         var sy = bodyTop + 160;
         sum.lines.forEach(function (ln) {
           ctx.fillText(ln, PAD, sy);
-          sy += 26;
+          sy += 30;
         });
       }
     }
@@ -331,7 +333,7 @@
       ctx.fillStyle = C.variant;
       ctx.font = '500 20px "Roboto Flex", Roboto, system-ui, sans-serif';
       ctx.textAlign = "right";
-      ctx.fillText(spec.index + " of " + spec.total, px - 40, H - 56);
+      ctx.fillText(spec.index + " of " + spec.total, (showShot ? px : W - PAD) - (showShot ? 40 : 0), H - 56);
       ctx.textAlign = "left";
     }
 
@@ -363,9 +365,9 @@
     var whats = (rel.whatsNew && rel.whatsNew.length) ? rel.whatsNew : ["This release has no separate change list. See the release notes."];
     var fixes = (rel.fixes && rel.fixes.length) ? rel.fixes : ["No fixes are listed for this release."];
     return [
-      { name: "version", label: "Card 1 of 3 \u00b7 the version", eyebrow: "Android app", version: rel.version, date: rel.date, keyLine: keyLine, summary: rel.summary, bullets: null, index: 1, total: 3 },
-      { name: "whatsnew", label: "Card 2 of 3 \u00b7 what's new", eyebrow: "What's new in " + rel.version, version: rel.version, bullets: whats, index: 2, total: 3 },
-      { name: "fixes", label: "Card 3 of 3 \u00b7 fixes", eyebrow: "Fixes in " + rel.version, version: rel.version, bullets: fixes, index: 3, total: 3 }
+      { name: "version", label: "Card 1 of 3 \u00b7 the version", eyebrow: "Android app", version: rel.version, date: rel.date, keyLine: keyLine, summary: rel.summary, bullets: null, screenshot: false, index: 1, total: 3 },
+      { name: "whatsnew", label: "Card 2 of 3 \u00b7 what's new", eyebrow: "What's new in " + rel.version, version: rel.version, bullets: whats, screenshot: false, index: 2, total: 3 },
+      { name: "fixes", label: "Card 3 of 3 \u00b7 fixes", eyebrow: "Fixes in " + rel.version, version: rel.version, bullets: fixes, screenshot: false, index: 3, total: 3 }
     ];
   }
 
@@ -405,14 +407,15 @@
     if (el) el.textContent = text;
   }
 
-  var assetsPromise = null;
-  function getAssets() {
-    if (!assetsPromise) {
-      assetsPromise = Promise.all([loadImage(ICON), loadImage(SHOT)]).then(function (res) {
+  var assetsCache = {};
+  function getAssets(needShot) {
+    var key = needShot ? "with-shot" : "no-shot";
+    if (!assetsCache[key]) {
+      assetsCache[key] = Promise.all([loadImage(ICON), needShot ? loadImage(SHOT) : Promise.resolve(null)]).then(function (res) {
         return { icon: res[0], shot: res[1] };
       });
     }
-    return assetsPromise;
+    return assetsCache[key];
   }
 
   function fontsReady() {
@@ -431,12 +434,17 @@
     if (panel) panel.hidden = false;
   }
 
+  function specsNeedShot() {
+    var specs = state.latest ? buildSpecs(state.latest) : [];
+    return specs.some(function (sp) { return !!sp.screenshot; });
+  }
+
   function runSet() {
     if (!state.latest) return;
     setStatus("Building the cards\u2026");
     var rel = state.latest;
     fontsReady()
-      .then(getAssets)
+      .then(function () { return getAssets(specsNeedShot()); })
       .then(function (assets) {
         var specs = buildSpecs(rel);
         var out = specs.map(function (s) {
@@ -456,7 +464,7 @@
     setStatus("Building the card\u2026");
     var rel = state.latest;
     fontsReady()
-      .then(getAssets)
+      .then(function () { return getAssets(false); })
       .then(function (assets) {
         var cv = drawCard({
           eyebrow: "Android app",
@@ -465,6 +473,7 @@
           keyLine: [rel.size, REQUIREMENTS].filter(Boolean).join(" \u00b7 "),
           summary: rel.summary,
           bullets: null,
+          screenshot: false,
           index: 1,
           total: 1
         }, assets);
