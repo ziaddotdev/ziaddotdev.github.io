@@ -209,6 +209,25 @@
   .after { color: var(--md-on-surface-variant); margin: 16px 0 0; }
   .install { color: var(--md-on-surface); margin: 16px 0 0; }
   .install strong { font-weight: 500; }
+  .share-panel { background: var(--md-surface-container); border-radius: var(--md-shape-xl); padding: 24px; box-shadow: var(--md-elev-1); }
+  .share-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .share-panel .btn-filled { border: none; font-family: inherit; cursor: pointer; gap: 8px; }
+  .btn-tonal {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    height: 56px; padding: 0 24px; border-radius: var(--md-shape-xl);
+    background: var(--md-secondary-container); color: var(--md-on-secondary-container);
+    border: none; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 500;
+    letter-spacing: .1px; cursor: pointer; text-decoration: none;
+  }
+  .btn-tonal:hover { filter: brightness(.96); }
+  .btn-tonal:focus-visible { outline: 3px solid var(--md-secondary); outline-offset: 2px; }
+  .share-status { color: var(--md-on-surface-variant); margin: 16px 0 0; }
+  .share-grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin: 16px 0 0; }
+  @media (min-width: 720px) { .share-grid { grid-template-columns: 1fr 1fr; } }
+  .share-card { margin: 0; background: var(--md-surface); border: 1px solid var(--md-outline-variant); border-radius: var(--md-shape-lg); padding: 12px; }
+  .share-card img { width: 100%; height: auto; display: block; border-radius: var(--md-shape-md); border: 1px solid var(--md-outline-variant); }
+  .share-card .caption { color: var(--md-on-surface-variant); margin: 10px 0; }
+  .share-card .share-save { width: 100%; }
 
   .versions { list-style: none; margin: 0; padding: 0; }
   .versions > li {
@@ -274,7 +293,7 @@
     </div>
 
     <h2 class="title-small section-title with-icon"><span class="ms" aria-hidden="true">history</span>Version history</h2>
-    <ol class="versions">
+    <ol class="versions" id="version-list" data-source="static">
       <li>
         <div class="v-head"><span class="title-medium">1.0.0</span> <span class="body-medium v-date">18 December 2026</span></div>
         <p class="body-medium">First release. Formats come from the source itself, split video and audio tracks are merged with FFmpeg and the finished file is checked before a download counts as complete, downloads keep running in the background, and the yt-dlp engine updates with a SHA-256 check and rollback. Ships with a library, an in-app browser, and an Arabic and English interface with full RTL layout.</p>
@@ -305,6 +324,16 @@
       <li>Arabic and English interface with full RTL layout, and light, dark or system theme.</li>
     </ul>
 
+    <h2 class="title-small section-title with-icon"><span class="ms" aria-hidden="true">share</span>Share this release</h2>
+    <div class="share-panel" id="share-panel" hidden>
+      <div class="share-actions">
+        <button class="btn-filled" type="button" id="card-single"><span class="ms ms-24" aria-hidden="true">image</span>Make a share card</button>
+        <button class="btn-tonal" type="button" id="card-set"><span class="ms ms-24" aria-hidden="true">collections</span>Make the 3-card set</button>
+      </div>
+      <p class="body-small share-status" id="share-status">Cards are drawn in this browser at 1200 &times; 630 and saved as PNG. Nothing is uploaded.</p>
+      <div class="share-grid" id="share-grid" hidden></div>
+    </div>
+
     <h2 class="title-small section-title">Source and licence</h2>
     <p class="body-large">LOADERS is free software under the GNU General Public License v3.0 or later. The full source is at <a class="inline-icon" href="https://github.com/ziad-developer-test/loaders-media-collector"><span class="ms" aria-hidden="true">code</span>github.com/ziad-developer-test/loaders-media-collector</a>.</p>
   </main>
@@ -313,5 +342,6 @@
     <p class="body-medium"><a class="with-icon" href="/"><span class="ms" aria-hidden="true">arrow_back</span>Back to the site</a> &middot; <a class="with-icon" href="https://github.com/ziad-developer-test/loaders-media-collector/releases">Releases<span class="ms" aria-hidden="true">open_in_new</span></a> &middot; <a class="with-icon" href="https://github.com/ziad-developer-test">github.com/ziad-developer-test<span class="ms" aria-hidden="true">open_in_new</span></a></p>
   </footer>
 </div>
+<script src="cards.js" defer></script>
 </body>
 </html>
