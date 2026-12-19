@@ -7,6 +7,7 @@
 <meta name="description" content="LOADERS saves video and audio from a link on the phone, using yt-dlp and FFmpeg. Version 1.0.0, Android 7.0+, GPL-3.0-or-later.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,500;8..144,700&family=Roboto+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
 /* Material 3 tokens, hand-written (no framework).
@@ -109,6 +110,28 @@
 
   a { color: var(--md-primary); text-underline-offset: 3px; }
 
+
+  /* Material Symbols Outlined, 20dp inline / 24dp in the button */
+  .ms {
+    font-family: "Material Symbols Outlined";
+    font-weight: 400; font-style: normal;
+    font-size: 20px; line-height: 1; letter-spacing: normal; text-transform: none;
+    display: inline-block; white-space: nowrap; word-wrap: normal; direction: ltr;
+    font-feature-settings: "liga"; -webkit-font-smoothing: antialiased;
+    font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+    vertical-align: -0.15em; user-select: none;
+  }
+  .ms-24 { font-size: 24px; vertical-align: 0; }
+  .ms-32 { font-size: 32px; vertical-align: 0; }
+  .with-icon { display: inline-flex; align-items: center; gap: 8px; }
+  .inline-icon { display: inline-block; }
+  .inline-icon .ms { vertical-align: -0.2em; margin-right: 6px; }
+  .title-row { display: flex; align-items: center; gap: 8px; }
+  .app-icon { width: 24px; height: 24px; display: block; }
+  .app-icon-lg { width: 40px; height: 40px; display: block; }
+  .gh-mark { width: 20px; height: 20px; fill: currentColor; display: block; }
+  .section-title.with-icon { margin-top: 40px; }
+
   .hero { margin-bottom: 40px; }
   .role { color: var(--md-on-surface-variant); margin: 0 0 24px; }
   .intro { color: var(--md-on-surface); max-width: 40rem; }
@@ -197,7 +220,7 @@
   }
   ul.social { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 24px; padding: 0; margin: 8px 0 0; }
 
-  .back { display: inline-block; color: var(--md-on-surface-variant); text-decoration: none; margin-bottom: 24px; padding: 8px 12px 8px 0; }
+  .back { display: inline-flex; align-items: center; gap: 8px; color: var(--md-on-surface-variant); text-decoration: none; margin-bottom: 24px; padding: 8px 12px 8px 0; }
   .back:hover { color: var(--md-primary); }
 
   footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--md-outline-variant); color: var(--md-on-surface-variant); }
@@ -206,10 +229,10 @@
 </head>
 <body>
 <div class="page">
-  <a class="label-large back" href="/">&larr; Ziad Yahya</a>
+  <a class="label-large back" href="/"><span class="ms" aria-hidden="true">arrow_back</span>Ziad Yahya</a>
 
   <header class="hero">
-    <h1 class="display-small">LOADERS</h1>
+    <div class="title-row"><img class="app-icon-lg" src="https://raw.githubusercontent.com/ziad-developer-test/loaders-media-collector/main/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" alt="" width="40" height="40"><h1 class="display-small" style="margin:0">LOADERS</h1></div>
     <p class="label-medium role">Android app &middot; Kotlin, Jetpack Compose &middot; yt-dlp and FFmpeg &middot; GPL-3.0-or-later</p>
   </header>
 
@@ -219,21 +242,21 @@
 
     <div class="panel">
       <p class="body-medium specs">Version 1.0.0 &middot; released 18 December 2026 &middot; 110 MB &middot; Android 7.0 (API 24) or newer &middot; arm64-v8a or x86_64</p>
-      <a class="btn-filled" href="https://github.com/ziad-developer-test/loaders-media-collector/releases/latest/download/app-release.apk">Download app-release.apk</a>
+      <a class="btn-filled" href="https://github.com/ziad-developer-test/loaders-media-collector/releases/latest/download/app-release.apk"><span class="ms ms-24" aria-hidden="true">download</span>Download app-release.apk</a>
       <p class="body-small hash">SHA-256 of app-release.apk
         <code>dc037fb8599dce564ebdb7e5be9389d882274fd2d68767bcb496221282223515</code>
       </p>
       <p class="body-medium after">Check it with <code>sha256sum app-release.apk</code> before installing.<br>
-        VirusTotal: <a href="https://www.virustotal.com/gui/file/dc037fb8599dce564ebdb7e5be9389d882274fd2d68767bcb496221282223515">0 of 57 engines</a> &middot;
+        <span class="ms" aria-hidden="true">verified_user</span>VirusTotal: <a href="https://www.virustotal.com/gui/file/dc037fb8599dce564ebdb7e5be9389d882274fd2d68767bcb496221282223515">0 of 57 engines</a> &middot;
         All releases and release notes: <a href="https://github.com/ziad-developer-test/loaders-media-collector/releases">github.com/ziad-developer-test/loaders-media-collector/releases</a></p>
     </div>
 
-    <h2 class="title-small section-title">Version history</h2>
+    <h2 class="title-small section-title with-icon"><span class="ms" aria-hidden="true">history</span>Version history</h2>
     <ol class="versions">
       <li>
         <div class="v-head"><span class="title-medium">1.0.0</span> <span class="body-medium v-date">18 December 2026</span></div>
         <p class="body-medium">First release. Formats come from the source itself, split video and audio tracks are merged with FFmpeg and the finished file is checked before a download counts as complete, downloads keep running in the background, and the yt-dlp engine updates with a SHA-256 check and rollback. Ships with a library, an in-app browser, and an Arabic and English interface with full RTL layout.</p>
-        <p class="body-medium v-links"><a href="https://github.com/ziad-developer-test/loaders-media-collector/releases/tag/v1.0.0">Release notes for 1.0.0</a> &middot; <a href="https://github.com/ziad-developer-test/loaders-media-collector/releases/latest/download/app-release.apk">app-release.apk</a></p>
+        <p class="body-medium v-links"><a class="with-icon" href="https://github.com/ziad-developer-test/loaders-media-collector/releases/tag/v1.0.0"><span class="ms" aria-hidden="true">description</span>Release notes for 1.0.0</a> &middot; <a href="https://github.com/ziad-developer-test/loaders-media-collector/releases/latest/download/app-release.apk">app-release.apk</a></p>
       </li>
       <!-- New versions: add one <li> here, newest first, with the same v-head / p / v-links shape. -->
     </ol>
@@ -261,11 +284,11 @@
     </ul>
 
     <h2 class="title-small section-title">Source and licence</h2>
-    <p class="body-large">LOADERS is free software under the GNU General Public License v3.0 or later. The full source is at <a href="https://github.com/ziad-developer-test/loaders-media-collector">github.com/ziad-developer-test/loaders-media-collector</a>.</p>
+    <p class="body-large">LOADERS is free software under the GNU General Public License v3.0 or later. The full source is at <a class="inline-icon" href="https://github.com/ziad-developer-test/loaders-media-collector"><span class="ms" aria-hidden="true">code</span>github.com/ziad-developer-test/loaders-media-collector</a>.</p>
   </main>
 
   <footer>
-    <p class="body-medium"><a href="/">&larr; Back to the site</a> &middot; <a href="https://github.com/ziad-developer-test/loaders-media-collector/releases">Releases</a> &middot; <a href="https://github.com/ziad-developer-test">github.com/ziad-developer-test</a></p>
+    <p class="body-medium"><a class="with-icon" href="/"><span class="ms" aria-hidden="true">arrow_back</span>Back to the site</a> &middot; <a class="with-icon" href="https://github.com/ziad-developer-test/loaders-media-collector/releases">Releases<span class="ms" aria-hidden="true">open_in_new</span></a> &middot; <a class="with-icon" href="https://github.com/ziad-developer-test">github.com/ziad-developer-test<span class="ms" aria-hidden="true">open_in_new</span></a></p>
   </footer>
 </div>
 </body>
