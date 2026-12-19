@@ -363,11 +363,24 @@
   function buildSpecs(rel) {
     var keyLine = [rel.size, REQUIREMENTS].filter(Boolean).join(" \u00b7 ");
     var whats = (rel.whatsNew && rel.whatsNew.length) ? rel.whatsNew : ["This release has no separate change list. See the release notes."];
-    var fixes = (rel.fixes && rel.fixes.length) ? rel.fixes : ["No fixes are listed for this release."];
+    var third = (rel.fixes && rel.fixes.length)
+      ? { name: "fixes", label: "Card 3 of 3 \u00b7 fixes", eyebrow: "Fixes in " + rel.version, version: rel.version, bullets: rel.fixes.slice(0, 3), screenshot: false, index: 3, total: 3 }
+      : {
+          name: "install",
+          label: "Card 3 of 3 \u00b7 requirements and install",
+          eyebrow: "Requirements and install",
+          version: rel.version,
+          bullets: [
+            ["v" + rel.version, rel.size, "Android 7.0+ (API 24)", "arm64-v8a, x86_64"].filter(Boolean).join(" \u00b7 "),
+            "Download the APK on your phone and open the file.",
+            "Allow installs from this source when Android asks."
+          ],
+          screenshot: false, index: 3, total: 3
+        };
     return [
       { name: "version", label: "Card 1 of 3 \u00b7 the version", eyebrow: "Android app", version: rel.version, date: rel.date, keyLine: keyLine, summary: rel.summary, bullets: null, screenshot: false, index: 1, total: 3 },
       { name: "whatsnew", label: "Card 2 of 3 \u00b7 what's new", eyebrow: "What's new in " + rel.version, version: rel.version, bullets: whats, screenshot: false, index: 2, total: 3 },
-      { name: "fixes", label: "Card 3 of 3 \u00b7 fixes", eyebrow: "Fixes in " + rel.version, version: rel.version, bullets: fixes, screenshot: false, index: 3, total: 3 }
+      third
     ];
   }
 
