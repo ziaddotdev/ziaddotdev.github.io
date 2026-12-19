@@ -1,0 +1,34 @@
+/* The About block, shared by every page that includes it.
+   Kept out of each page's inline style so the component cannot drift. */
+  .about {
+    display: flex; gap: 32px; align-items: flex-start; flex-wrap: wrap;
+    background: var(--md-surface-container-low); border-radius: var(--md-shape-lg);
+    padding: 24px; box-shadow: var(--md-elev-1);
+  }
+  .about .side { flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+  .about picture { display: block; }
+  .portrait {
+    display: block; width: 168px; height: 168px; object-fit: cover; object-position: 50% 22%;
+    border-radius: var(--md-shape-xl); border: 1px solid var(--md-outline-variant);
+    background: var(--md-surface-container-high);
+  }
+  ul.social-icons { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 0; margin: 0 0 0 -8px; }
+  .icon-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 40px; height: 40px; border-radius: var(--md-shape-full);
+    color: var(--md-on-surface-variant); text-decoration: none;
+  }
+  .icon-btn:hover, .icon-btn:focus-visible { color: var(--md-primary); background: var(--md-surface-container); }
+  .brand-mark { display: block; width: 22px; height: 22px; fill: currentColor; }
+  .brand-mark.ipn { width: 26px; height: 21px; }
+  .about .text { flex: 1 1 320px; min-width: 240px; }
+  .about .text p { margin: 0 0 16px; }
+
+  @media (max-width: 599px) {
+    .about { gap: 16px; }
+    .about .side { flex-direction: row; align-items: center; gap: 8px; }
+    .portrait { width: 96px; height: 96px; }
+    .icon-btn { width: 40px; height: 40px; }
+    .brand-mark { width: 20px; height: 20px; }
+    .brand-mark.ipn { width: 24px; height: 19px; }
+  }

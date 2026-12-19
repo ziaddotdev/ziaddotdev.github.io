@@ -1,3 +1,5 @@
+---
+---
 <!doctype html>
 <html lang="en">
 <head>
@@ -249,15 +251,6 @@
   ul.facts { margin: 0; padding-left: 20px; }
   ul.facts li { margin-bottom: 8px; }
 
-  .about { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
-  .about .text { flex: 1 1 320px; min-width: 240px; }
-  .about .text p { margin: 0 0 16px; }
-  .portrait {
-    width: 120px; height: 120px; flex: 0 0 auto; border-radius: var(--md-shape-xl);
-    display: flex; align-items: center; justify-content: center; text-align: center;
-    color: var(--md-on-surface-variant); background: var(--md-surface-container-high);
-    border: 1px dashed var(--md-outline); padding: 8px;
-  }
   ul.social { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 24px; padding: 0; margin: 8px 0 0; }
 
   .back { display: inline-flex; align-items: center; gap: 8px; color: var(--md-on-surface-variant); text-decoration: none; margin-bottom: 24px; padding: 8px 12px 8px 0; }
@@ -268,6 +261,7 @@
 </style>
 <script>document.documentElement.classList.add('js');</script>
 <link rel="stylesheet" href="/motion.css">
+<link rel="stylesheet" href="/about.css">
 </head>
 <body>
 <div class="page">
@@ -345,6 +339,7 @@
     <p class="body-large">LOADERS is free software under the GNU General Public License v3.0 or later. The full source is at <a class="inline-icon" href="https://github.com/ziad-developer-test/loaders-media-collector"><span class="ms" aria-hidden="true">code</span>github.com/ziad-developer-test/loaders-media-collector</a>.</p>
   </main>
 
+    {% include_relative _about.html %}
   <footer class="reveal">
     <p class="body-medium"><a class="with-icon" href="/"><span class="ms" aria-hidden="true">arrow_back</span>Back to the site</a> &middot; <a class="with-icon" href="https://github.com/ziad-developer-test/loaders-media-collector/releases">Releases<span class="ms" aria-hidden="true">open_in_new</span></a> &middot; <a class="with-icon" href="https://github.com/ziad-developer-test">github.com/ziad-developer-test<span class="ms" aria-hidden="true">open_in_new</span></a></p>
   </footer>
