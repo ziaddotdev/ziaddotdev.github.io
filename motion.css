@@ -151,3 +151,23 @@ html.leaving body {
   .card:hover .go .ms, .card:hover .app-icon,
   .icon-btn:hover .brand-mark, .with-icon:hover .ms, .back:hover .ms { transform: none !important; }
 }
+
+/* Kinetic hero name: one settle, no loop. The letters are inline-block so
+   the line box is reserved before anything moves. */
+.kinetic-line { display: inline; }
+.k-ch { display: inline-block; }
+@media (prefers-reduced-motion: no-preference) {
+  html.js .is-kinetic .k-ch {
+    animation: md-settle var(--md-motion-duration-medium4) var(--md-motion-easing-emphasized-decelerate) both;
+    animation-delay: var(--kd, 0ms);
+  }
+  /* The hero's own entrance would double up on the name. */
+  html.js .hero > .is-kinetic { animation: none; }
+}
+@keyframes md-settle {
+  from { opacity: 0; transform: translate(var(--kx, 0), var(--ky, 0)); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .k-ch { animation: none !important; transform: none !important; opacity: 1 !important; }
+}
