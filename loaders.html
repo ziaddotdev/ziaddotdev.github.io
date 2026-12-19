@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LOADERS - an Android media downloader by Ziad Yahya</title>
+<meta name="description" content="LOADERS saves video and audio from a link on the phone, using yt-dlp and FFmpeg. Version 1.0.0, Android 7.0+, GPL-3.0-or-later.">
+<style>
+  :root {
+    --bg: #fbfbfa; --ink: #16161a; --muted: #5c5c66; --line: #e3e3df;
+    --card: #ffffff; --accent: #1b5e20; --accent-ink: #ffffff;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0f0f12; --ink: #f1f1f4; --muted: #a2a2ae; --line: #26262e; --card: #15151a; --accent: #4caf50; --accent-ink: #0b140b; }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.65 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 46rem; margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+  a { text-underline-offset: 2px; }
+  .back { display: inline-block; font-size: .9rem; color: var(--muted); text-decoration: none; margin-bottom: 2rem; }
+  .back:hover { color: var(--ink); }
+  h1 { font-size: clamp(2rem, 5.5vw, 2.7rem); line-height: 1.1; letter-spacing: -.025em; margin: 0 0 .5rem; }
+  .meta { color: var(--muted); font-size: .9rem; margin: 0 0 1.6rem; }
+  p.body { margin: 0 0 1rem; }
+  h2 { font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin: 2.6rem 0 1rem; }
+  .download { background: var(--card); border: 1px solid var(--line); border-radius: .9rem; padding: 1.5rem; margin: 1.8rem 0 0; }
+  .download .specs { margin: 0 0 1.1rem; color: var(--muted); font-size: .92rem; }
+  .btn { display: inline-block; background: var(--accent); color: var(--accent-ink); font-weight: 600; text-decoration: none; padding: .8rem 1.4rem; border-radius: .55rem; }
+  .btn:hover { filter: brightness(1.08); }
+  .hash { margin: .9rem 0 0; font-size: .82rem; color: var(--muted); }
+  .hash code { display: block; margin-top: .35rem; font-family: var(--mono); font-size: .78rem; color: var(--ink); word-break: break-all; line-height: 1.5; }
+  .after { margin: 1rem 0 0; font-size: .9rem; color: var(--muted); }
+  .after a { color: var(--ink); }
+  .shots { display: flex; gap: 1rem; flex-wrap: wrap; margin: 0; }
+  .shots figure { margin: 0; width: calc(50% - .5rem); min-width: 10rem; }
+  .shots img { width: 100%; border: 1px solid var(--line); border-radius: .6rem; height: auto; display: block; }
+  .shots figcaption { font-size: .8rem; color: var(--muted); margin-top: .5rem; }
+  ol.versions { list-style: none; margin: 0; padding: 0; }
+  ol.versions > li { border-top: 1px solid var(--line); padding: 1.1rem 0 0; margin: 0 0 1.1rem; }
+  ol.versions > li:first-child { border-top: 0; padding-top: 0; }
+  .v-head { display: flex; align-items: baseline; gap: .6rem; margin-bottom: .35rem; }
+  .v-head strong { font-size: 1rem; }
+  .v-date { color: var(--muted); font-size: .85rem; }
+  ol.versions p { margin: 0 0 .5rem; }
+  ol.versions .v-links { font-size: .88rem; color: var(--muted); margin: 0; }
+  ol.versions .v-links a { color: var(--ink); }
+  ul.facts { margin: 0; padding-left: 1.1rem; }
+  ul.facts li { margin-bottom: .35rem; }
+  footer { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+  footer a { color: var(--ink); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="/">&larr; Ziad Yahya</a>
+
+  <h1>LOADERS</h1>
+  <p class="meta">Android app &middot; Kotlin, Jetpack Compose &middot; yt-dlp and FFmpeg &middot; GPL-3.0-or-later</p>
+
+  <p class="body">LOADERS saves video and audio from a link, on the phone. Paste a link, see the formats the source actually returns, pick one, and keep the file. Extraction runs on the device through yt-dlp and FFmpeg bundled with the app. No account, no backend, no analytics.</p>
+  <p class="body">The format sheet lists what the source returned for that link: resolution, frame rate, codec, container and approximate size. Split video and audio tracks are muxed with FFmpeg, and the finished file is checked for a video and an audio track before the download counts as complete. Downloads continue in a foreground service you can pause, resume or cancel, and a failed merge keeps its temporary files so it can be retried. The yt-dlp engine updates from its official releases, checked against the published SHA-256 and rolled back if a new version fails a health check.</p>
+
+  <div class="download">
+    <p class="specs">Version 1.0.0 &middot; released 18 December 2026 &middot; 110 MB &middot; Android 7.0 (API 24) or newer &middot; arm64-v8a or x86_64</p>
+    <a class="btn" href="https://github.com/ziad-developer-test/loaders-media-collector/releases/latest/download/app-release.apk">Download app-release.apk</a>
+    <p class="hash">SHA-256 of <code style="display:inline;font-size:.8rem">app-release.apk</code>
+      <code>dc037fb8599dce564ebdb7e5be9389d882274fd2d68767bcb496221282223515</code>
+    </p>
+    <p class="after">Check it with <code>sha256sum app-release.apk</code> before installing.<br>
+      VirusTotal: <a href="https://www.virustotal.com/gui/file/dc037fb8599dce564ebdb7e5be9389d882274fd2d68767bcb496221282223515">0 of 57 engines</a> &middot;
+      All releases and release notes: <a href="https://github.com/ziad-developer-test/loaders-media-collector/releases">github.com/ziad-developer-test/loaders-media-collector/releases</a></p>
+  </div>
+
+  <h2>Version history</h2>
+  <ol class="versions">
+    <li>
+      <div class="v-head"><strong>1.0.0</strong> <span class="v-date">18 December 2026</span></div>
+      <p>First release. Formats come from the source itself, split video and audio tracks are merged with FFmpeg and the finished file is checked before a download counts as complete, downloads keep running in the background, and the yt-dlp engine updates with a SHA-256 check and rollback. Ships with a library, an in-app browser, and an Arabic and English interface with full RTL layout.</p>
+      <p class="v-links"><a href="https://github.com/ziad-developer-test/loaders-media-collector/releases/tag/v1.0.0">Release notes for 1.0.0</a> &middot; <a href="https://github.com/ziad-developer-test/loaders-media-collector/releases/latest/download/app-release.apk">app-release.apk</a></p>
+    </li>
+    <!-- New versions: add one <li> here, newest first, with the same v-head / p / v-links shape. -->
+  </ol>
+
+  <h2>Screenshots</h2>
+  <div class="shots">
+    <figure>
+      <img src="https://raw.githubusercontent.com/ziad-developer-test/loaders-media-collector/main/docs/screenshot-home-engine.png" alt="LOADERS home screen showing engine status and a media URL field" loading="lazy">
+      <figcaption>Home screen, engine ready, media URL field.</figcaption>
+    </figure>
+    <figure>
+      <img src="https://raw.githubusercontent.com/ziad-developer-test/loaders-media-collector/main/docs/screenshot-home-browser.png" alt="LOADERS home screen with search and the in-app browser" loading="lazy">
+      <figcaption>Home screen with search and the in-app browser.</figcaption>
+    </figure>
+  </div>
+
+  <h2>What 1.0.0 does</h2>
+  <ul class="facts">
+    <li>Formats come from the source: resolution, frame rate, codec, container and approximate size, with best available, best MP4, audio only, or a manual pick from the real list.</li>
+    <li>Separate video and audio tracks are merged with FFmpeg, and the finished file is checked before the download counts as complete.</li>
+    <li>Background downloads with pause, resume, cancel and retry from the notification; partial downloads resume when the source supports it.</li>
+    <li>Library with search and sort by date, name or size, plus open, share and save a copy.</li>
+    <li>In-app browser with tabs, bookmarks, history, JavaScript and cookie switches, and a private tab.</li>
+    <li>Arabic and English interface with full RTL layout, and light, dark or system theme.</li>
+  </ul>
+
+  <h2>Source and licence</h2>
+  <p class="body">LOADERS is free software under the GNU General Public License v3.0 or later. The full source is at <a href="https://github.com/ziad-developer-test/loaders-media-collector">github.com/ziad-developer-test/loaders-media-collector</a>.</p>
+
+  <footer>
+    <p><a href="/">&larr; Back to the site</a> &middot; <a href="https://github.com/ziad-developer-test/loaders-media-collector/releases">Releases</a> &middot; <a href="https://github.com/ziad-developer-test">github.com/ziad-developer-test</a></p>
+  </footer>
+</div>
+</body>
+</html>
