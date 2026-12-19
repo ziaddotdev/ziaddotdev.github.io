@@ -21,6 +21,7 @@
   .icon-btn:hover, .icon-btn:focus-visible { color: var(--md-primary); background: var(--md-surface-container); }
   .brand-mark { display: block; width: 22px; height: 22px; fill: currentColor; }
   .brand-mark.ipn { width: 26px; height: 21px; }
+  footer .social-icons { margin: 0 0 10px -8px; }
   .about .text { flex: 1 1 320px; min-width: 240px; }
   .about .text p { margin: 0 0 16px; }
 
