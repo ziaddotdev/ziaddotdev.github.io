@@ -1,10 +1,10 @@
 (function () {
   "use strict";
 
-  var REPO = "ziad-developer-test/loaders-media-collector";
-  var ICON = "https://raw.githubusercontent.com/ziad-developer-test/loaders-media-collector/main/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png";
-  var SHOT = "https://raw.githubusercontent.com/ziad-developer-test/loaders-media-collector/main/docs/screenshot-home-engine.png";
-  var SITE = "ziad-developer-test.github.io";
+  var REPO = "ziaddotdev/loaders-media-collector";
+  var ICON = "https://raw.githubusercontent.com/ziaddotdev/loaders-media-collector/main/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png";
+  var SHOT = "https://raw.githubusercontent.com/ziaddotdev/loaders-media-collector/main/docs/screenshot-home-engine.png";
+  var SITE = "ziaddotdev.github.io";
   var REQUIREMENTS = "Android 7.0+ \u00b7 arm64-v8a, x86_64";
 
   var C = {
