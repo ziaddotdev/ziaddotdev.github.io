@@ -253,7 +253,17 @@
 
   footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--md-outline-variant); color: var(--md-on-surface-variant); }
   footer a { color: var(--md-on-surface-variant); }
-  .footer-signature { font-size: clamp(36px, 8.5vw, 44px); line-height: 1.06; font-weight: 400; letter-spacing: -.01em; color: var(--md-on-surface); margin: 0 0 16px; }
+  .footer-signature {
+    display: inline-block; padding: 8px 14px; margin: 0 0 16px;
+    border-radius: var(--md-shape-md); background: #101010; color: #FFD400;
+    font-size: clamp(36px, 8.5vw, 48px); line-height: 1.06;
+    font-weight: 400; letter-spacing: -.01em;
+    text-shadow: 0 0 1px rgba(255, 212, 0, .85), 0 0 12px rgba(255, 212, 0, .7),
+      0 0 26px rgba(255, 212, 0, .44), 0 0 48px rgba(255, 212, 0, .22);
+    box-shadow: 0 0 28px rgba(255, 212, 0, .12);
+    -webkit-user-select: none; user-select: none;
+  }
+  .footer-signature * { -webkit-user-select: none; user-select: none; }
 </style>
 <script>document.documentElement.classList.add('js');</script>
 <link rel="stylesheet" href="/motion.css">
