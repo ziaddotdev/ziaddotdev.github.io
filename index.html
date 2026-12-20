@@ -35,6 +35,8 @@
 </head>
 <body>
 
+{% include_relative _icons.html %}
+
 <nav class="nav" id="site-nav" aria-label="Sections">
   <ul class="nav-list">
     <li><a class="nav-link is-active" href="#home" data-target="home"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10.6 12 3.5l9 7.1V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span><span class="nav-txt">Home</span></a></li>
@@ -45,6 +47,8 @@
 </nav>
 
 <div class="wrap">
+
+  <main id="main">
 
   <section class="hero" id="home">
     <p class="hero-kicker">Hi, I'm</p>
@@ -57,7 +61,7 @@
     </div>
 
     <div class="hero-meta">
-      <p class="hero-place"><span class="ms" aria-hidden="true">location_on</span>El-Tell El-Kebir, Ismailia</p>
+      <p class="hero-place"><svg class="ms ico" aria-hidden="true" focusable="false"><use href="#i-location_on"/></svg>El-Tell El-Kebir, Ismailia</p>
       {% include_relative _social.html %}
     </div>
 
@@ -98,23 +102,23 @@
       <ul class="faq reveal">
         <li class="faq-item is-open">
           <button class="faq-btn" type="button" aria-expanded="true" aria-controls="faq-1">
-            <span class="ms" aria-hidden="true">smartphone</span>
+            <svg class="ms ico" aria-hidden="true" focusable="false"><use href="#i-smartphone"/></svg>
             <span>Android apps</span>
-            <span class="ms chev" aria-hidden="true">keyboard_arrow_down</span>
+            <svg class="ms ico chev" aria-hidden="true" focusable="false"><use href="#i-keyboard_arrow_down"/></svg>
           </button>
           <div class="faq-body" id="faq-1">
             <ul class="faq-list">
               <li>Kotlin and Jetpack Compose, with Material 3 theming.</li>
-              <li>Downloads that keep running in a foreground service you can pause, resume or cancel.</li>
-              <li>Light, dark or system theme, and an Arabic and English interface with full RTL layout.</li>
+              <li>Downloads that keep running in a foreground service, with pause, resume and cancel from the notification.</li>
+              <li>Light, dark or system theme, and an Arabic and English interface with full right-to-left layout.</li>
             </ul>
           </div>
         </li>
         <li class="faq-item">
           <button class="faq-btn" type="button" aria-expanded="false" aria-controls="faq-2">
-            <span class="ms" aria-hidden="true">movie</span>
+            <svg class="ms ico" aria-hidden="true" focusable="false"><use href="#i-movie"/></svg>
             <span>Media engines</span>
-            <span class="ms chev" aria-hidden="true">keyboard_arrow_down</span>
+            <svg class="ms ico chev" aria-hidden="true" focusable="false"><use href="#i-keyboard_arrow_down"/></svg>
           </button>
           <div class="faq-body" id="faq-2">
             <ul class="faq-list">
@@ -126,9 +130,9 @@
         </li>
         <li class="faq-item">
           <button class="faq-btn" type="button" aria-expanded="false" aria-controls="faq-3">
-            <span class="ms" aria-hidden="true">web</span>
+            <svg class="ms ico" aria-hidden="true" focusable="false"><use href="#i-web"/></svg>
             <span>Interfaces and web</span>
-            <span class="ms chev" aria-hidden="true">keyboard_arrow_down</span>
+            <svg class="ms ico chev" aria-hidden="true" focusable="false"><use href="#i-keyboard_arrow_down"/></svg>
           </button>
           <div class="faq-body" id="faq-3">
             <ul class="faq-list">
@@ -170,8 +174,8 @@
             <span class="proj-meta">Android app &middot; v1.0.0 &middot; 110 MB</span>
           </div>
           <div class="proj-actions">
-            <a class="icon-btn" href="https://github.com/ziaddotdev/loaders-media-collector" target="_blank" rel="noopener noreferrer" aria-label="LOADERS source on GitHub (opens in a new tab)" title="Source on GitHub"><span class="ms" aria-hidden="true">code</span></a>
-            <a class="icon-btn" href="/loaders.html" aria-label="LOADERS download and details" title="Download and details"><span class="ms" aria-hidden="true">arrow_forward</span></a>
+            <a class="icon-btn" href="https://github.com/ziaddotdev/loaders-media-collector" target="_blank" rel="noopener noreferrer" aria-label="LOADERS source on GitHub (opens in a new tab)" title="Source on GitHub"><svg class="ms ico" aria-hidden="true" focusable="false"><use href="#i-code"/></svg></a>
+            <a class="icon-btn" href="/loaders.html" aria-label="LOADERS download and details" title="Download and details"><svg class="ms ico" aria-hidden="true" focusable="false"><use href="#i-arrow_forward"/></svg></a>
           </div>
         </div>
         <p class="proj-desc">Saves video and audio from a link, on the phone. Extraction runs on the device.</p>
@@ -192,8 +196,8 @@
             <span class="proj-meta">Kotlin library &middot; MIT</span>
           </div>
           <div class="proj-actions">
-            <a class="icon-btn" href="https://github.com/ziaddotdev/ytdlp-android-kit" target="_blank" rel="noopener noreferrer" aria-label="ytdlp-android-kit on GitHub (opens in a new tab)" title="Source on GitHub"><span class="ms" aria-hidden="true">code</span></a>
-            <a class="icon-btn" href="https://github.com/ziaddotdev/ytdlp-android-kit" target="_blank" rel="noopener noreferrer" aria-label="Open ytdlp-android-kit (opens in a new tab)" title="Open the repository"><span class="ms" aria-hidden="true">open_in_new</span></a>
+            <a class="icon-btn" href="https://github.com/ziaddotdev/ytdlp-android-kit" target="_blank" rel="noopener noreferrer" aria-label="ytdlp-android-kit on GitHub (opens in a new tab)" title="Source on GitHub"><svg class="ms ico" aria-hidden="true" focusable="false"><use href="#i-code"/></svg></a>
+            <a class="icon-btn" href="https://github.com/ziaddotdev/ytdlp-android-kit" target="_blank" rel="noopener noreferrer" aria-label="Open ytdlp-android-kit (opens in a new tab)" title="Open the repository"><svg class="ms ico" aria-hidden="true" focusable="false"><use href="#i-open_in_new"/></svg></a>
           </div>
         </div>
         <p class="proj-desc">The yt-dlp engine from LOADERS, packaged as a library.</p>
@@ -203,7 +207,7 @@
 
     <a class="more-pill" href="https://github.com/ziaddotdev" target="_blank" rel="noopener noreferrer">
       <span>More on GitHub</span>
-      <span class="ms" aria-hidden="true">open_in_new</span>
+      <svg class="ms ico" aria-hidden="true" focusable="false"><use href="#i-open_in_new"/></svg>
     </a>
   </section>
 
@@ -229,7 +233,7 @@
       </div>
       <div class="contact-actions">
         <a class="btn-filled" href="https://github.com/ziaddotdev" target="_blank" rel="noopener noreferrer">
-          <span class="ms" aria-hidden="true">code</span>
+          <svg class="ms ico" aria-hidden="true" focusable="false"><use href="#i-code"/></svg>
           <span>github.com/ziaddotdev</span>
         </a>
         <p class="body-small">Code and issues live on GitHub. Nothing here tracks you: no analytics, no cookies.</p>
@@ -237,8 +241,9 @@
     </div>
   </section>
 
+  </main>
+
   <footer>
-    <p class="signature">Ziad Yahya</p>
     <div class="footer-grid">
       <div>
         {% include_relative _social.html %}

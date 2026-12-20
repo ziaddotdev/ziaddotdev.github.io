@@ -15,7 +15,7 @@
   --line-2: rgba(243, 243, 243, .14);
   --text: #dfdfdf;
   --muted: rgba(243, 243, 243, .60);
-  --muted-2: rgba(243, 243, 243, .42);
+  --muted-2: rgba(243, 243, 243, .56);
   --accent: #FFD400;
   --accent-soft: #FFF3B0;
   --accent-line: rgba(255, 212, 0, .30);
@@ -40,6 +40,12 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
+  /* The top bar is fixed on desktop: land anchor jumps below it, not under it. */
+  scroll-padding-top: 24px;
+}
+
+@media (min-width: 768px) {
+  html { scroll-padding-top: 104px; }
 }
 
 body {
@@ -69,9 +75,24 @@ a:hover { text-decoration: underline; }
 
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 
+/* A link inside running text is underlined as well as coloured: colour alone
+   is not a difference everyone can see. */
+.body-large a, .body-medium a, .body-small a, .after a, .install a,
+.about-text a, .contact-text a, .footer-grid p a, .versions a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
 .wrap { max-width: var(--max); margin: 0 auto; }
 
-/* Material Symbols Outlined, already loaded by each page. */
+/* Icons: an inline sprite of SVG symbols, so nothing on the page depends on an
+   icon font arriving. An icon can never fall back to the word it is named after. */
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+.ms.ico { width: 1em; height: 1em; fill: currentColor; flex: 0 0 auto; }
+
+/* Kept for the ligature-era sizing rules: .ms still sets the icon's size. */
 .ms {
   font-family: "Material Symbols Outlined";
   font-weight: 400;
@@ -143,15 +164,16 @@ a:hover { text-decoration: underline; }
   z-index: 100;
   width: min(100% - 2 * var(--pad), var(--max));
   bottom: 12px;
-  background: rgba(16, 16, 16, .74);
+  background: rgba(18, 18, 18, .88);
   -webkit-backdrop-filter: blur(24px);
   backdrop-filter: blur(24px);
-  border: 1px solid transparent;
+  border: 1px solid var(--line);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .38);
   border-radius: var(--r-2);
   transition: border-color var(--dur) var(--ease), background-color var(--dur) var(--ease);
 }
 
-.nav.is-stuck { border-color: var(--line); background: rgba(16, 16, 16, .9); }
+.nav.is-stuck { border-color: var(--line-2); background: rgba(14, 14, 14, .94); }
 
 .nav-list {
   display: flex;
@@ -192,18 +214,16 @@ a:hover { text-decoration: underline; }
     border-radius: var(--pill);
   }
   .nav-list { justify-content: center; gap: 12px; padding: 8px 18px; }
-  .nav-link { flex-direction: row; gap: 0; padding: 8px 12px; font-size: 15px; line-height: 22px; font-weight: 400; }
+  .nav-link { flex-direction: row; gap: 6px; padding: 8px 12px; font-size: 15px; line-height: 22px; font-weight: 400; }
   .nav-link .nav-ico { display: none; }
 
-  /* The active dot the reference puts in the left gutter of the link. */
+  /* The active dot sits immediately before its own label. Every link reserves
+     the same 6px, so the labels never move when the active item changes. */
   .nav-link::before {
     content: "";
-    position: absolute;
-    left: -8px;
-    top: 50%;
+    flex: 0 0 auto;
     width: 6px;
     height: 6px;
-    margin-top: -3px;
     border-radius: 50%;
     background: var(--accent);
     opacity: 0;
@@ -670,27 +690,6 @@ footer {
   border-top: 1px solid rgba(255, 255, 255, .06);
 }
 
-.signature {
-  display: inline-block;
-  margin: 0 0 24px;
-  padding: 4px 2px;
-  font-size: clamp(42px, 10vw, 64px);
-  line-height: 1.06;
-  font-weight: 500;
-  letter-spacing: -.015em;
-  color: var(--accent);
-  text-shadow:
-    0 0 1px rgba(255, 212, 0, .9),
-    0 0 14px rgba(255, 212, 0, .6),
-    0 0 34px rgba(255, 212, 0, .36),
-    0 0 68px rgba(255, 212, 0, .16);
-  -webkit-user-select: none;
-  user-select: none;
-  -webkit-touch-callout: none;
-}
-
-.signature * { -webkit-user-select: none; user-select: none; }
-
 .footer-grid { display: grid; gap: 28px; }
 @media (min-width: 900px) { .footer-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; } }
 
@@ -719,6 +718,10 @@ footer {
 .cta-note { margin: 0; font-size: 13px; line-height: 20px; color: var(--muted-2); }
 
 .app-mark { width: 52px; height: 52px; flex: 0 0 auto; filter: drop-shadow(0 0 18px rgba(255, 212, 0, .35)); }
+/* The app page's title row carries the wordmark and the verified badge: keep
+   them on one line so the badge never drops to a line of its own. */
+.hero .title-row { flex-wrap: nowrap; }
+.hero .title-row > * { min-width: 0; }
 @media (max-width: 420px) { .app-mark { width: 44px; height: 44px; } }
 .hero-name.with-mark { display: flex; align-items: center; gap: 16px; }
 

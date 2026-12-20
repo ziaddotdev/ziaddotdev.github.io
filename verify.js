@@ -71,9 +71,9 @@
 
     var head = line("vp-head");
     var icon = document.createElement("span");
-    icon.className = "ms vp-icon";
+    icon.className = "vp-icon";
     icon.setAttribute("aria-hidden", "true");
-    icon.textContent = v.icon;
+    icon.innerHTML = '<svg class="ms ico" aria-hidden="true" focusable="false"><use href="#i-' + v.icon + '"/></svg>';
     var state = document.createElement("span");
     state.className = "vp-state";
     state.textContent = v.state;
@@ -116,7 +116,7 @@
     btn.setAttribute("aria-controls", panel.id);
     btn.setAttribute("aria-label", v.state + " \u2014 show the latest commit for " + rec.repo);
     btn.title = v.state + " \u2014 latest commit " + short(rec.sha);
-    btn.innerHTML = '<span class="ms" aria-hidden="true">' + v.icon + "</span>";
+    btn.innerHTML = '<svg class="ms ico" aria-hidden="true" focusable="false"><use href="#i-' + v.icon + '"/></svg>';
     btn.addEventListener("click", function (e) {
       e.preventDefault();
       e.stopPropagation();

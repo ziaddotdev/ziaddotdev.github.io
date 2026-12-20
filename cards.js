@@ -100,8 +100,8 @@
           '</span> <span class="body-medium v-date">' + esc(r.date) + "</span></div>" +
           '<p class="body-medium">' + esc(r.summary) + "</p>" +
           '<p class="body-medium v-links"><a class="with-icon" href="' + esc(r.notes) + '">' +
-          '<span class="ms" aria-hidden="true">description</span>Release notes for ' + esc(r.version) +
-          "</a></p></li>"
+          '<svg class="ms ico" aria-hidden="true" focusable="false"><use href="#i-description"/></svg>Release notes for ' + esc(r.version) +
+          '</a> &middot; <a href="https://github.com/' + REPO + '/releases/latest/download/app-release.apk">app-release.apk</a></p></li>'
         );
       })
       .join("");
@@ -407,7 +407,7 @@
       a.className = "btn-tonal share-save";
       a.href = img.src;
       a.download = item.filename;
-      a.innerHTML = '<span class="ms" aria-hidden="true">download</span>Download PNG';
+      a.innerHTML = '<svg class="ms ico" aria-hidden="true" focusable="false"><use href="#i-download"/></svg>Download PNG';
       fig.appendChild(img);
       fig.appendChild(cap);
       fig.appendChild(a);

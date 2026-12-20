@@ -36,9 +36,11 @@
 </head>
 <body>
 
+{% include_relative _icons.html %}
+
 <nav class="nav" id="site-nav" aria-label="Sections">
   <ul class="nav-list">
-    <li><a class="nav-link" href="/"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10.6 12 3.5l9 7.1V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span><span class="nav-txt">Site</span></a></li>
+    <li><a class="nav-link is-active" href="/" data-target="top"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10.6 12 3.5l9 7.1V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span><span class="nav-txt">Site</span></a></li>
     <li><a class="nav-link" href="#versions" data-target="versions"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 7.5V12l3 2"/><circle cx="12" cy="12" r="8.5"/></svg></span><span class="nav-txt">Versions</span></a></li>
     <li><a class="nav-link" href="#shots" data-target="shots"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m6 16 3.5-4 2.5 3 2-2.5L18 16"/></svg></span><span class="nav-txt">Screens</span></a></li>
     <li><a class="nav-link" href="#share" data-target="share"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="17" cy="6.5" r="2.5"/><circle cx="7" cy="12" r="2.5"/><circle cx="17" cy="17.5" r="2.5"/><path d="m9.2 10.8 5.6-3.1M9.2 13.2l5.6 3.1"/></svg></span><span class="nav-txt">Share</span></a></li>
@@ -47,7 +49,9 @@
 
 <div class="wrap">
 
-  <a class="back" href="/"><span class="ms" aria-hidden="true">arrow_back</span>Ziad Yahya</a>
+  <main id="main">
+
+  <a class="back" href="/"><svg class="ms ico" aria-hidden="true" focusable="false"><use href="#i-arrow_back"/></svg>Ziad Yahya</a>
 
   <section class="hero" id="top">
     <p class="hero-kicker">Android app &middot; GPL-3.0-or-later</p>
@@ -63,7 +67,7 @@
         <p class="hero-lead">Extraction runs on the device through <b>yt-dlp and FFmpeg</b> bundled with the app. No account, no backend, no analytics.</p>
         <div class="cta-row">
           <a class="btn-filled" href="https://github.com/ziaddotdev/loaders-media-collector/releases/latest/download/app-release.apk">
-            <span class="ms" aria-hidden="true">download</span>
+            <svg class="ms ico" aria-hidden="true" focusable="false"><use href="#i-download"/></svg>
             <span>Download app-release.apk</span>
           </a>
           <p class="cta-note">110 MB &middot; Android 7.0 (API 24)+ &middot; arm64-v8a or x86_64</p>
@@ -79,7 +83,7 @@
     </div>
 
     <p class="body-large">LOADERS saves video and audio from a link, on the phone. Paste a link, see the formats the source actually returns, pick one, and keep the file. Extraction runs on the device through yt-dlp and FFmpeg bundled with the app. No account, no backend, no analytics.</p>
-    <p class="body-large">The format sheet lists what the source returned for that link: resolution, frame rate, codec, container and approximate size. Split video and audio tracks are muxed with FFmpeg, and the finished file is checked for a video and an audio track before the download counts as complete. Downloads continue in a foreground service you can pause, resume or cancel, and a failed merge keeps its temporary files so it can be retried. The yt-dlp engine updates from its official releases, checked against the published SHA-256 and rolled back if a new version fails a health check.</p>
+    <p class="body-large">The format sheet lists what the source returned for that link: resolution, frame rate, codec, container and approximate size. Split video and audio tracks are muxed with FFmpeg, and the finished file is checked for a video and an audio track before the download counts as complete. Downloads continue in a foreground service, and you can pause, resume or cancel them from the notification. A failed merge keeps its temporary files so it can be retried. The yt-dlp engine updates from its official releases, checked against the published SHA-256 and rolled back if a new version fails a health check.</p>
 
     <div class="panel reveal">
       <p class="specs">Version 1.0.0 &middot; released 18 December 2026 &middot; 110 MB &middot; Android 7.0 (API 24) or newer &middot; arm64-v8a or x86_64</p>
@@ -90,7 +94,7 @@
         <code>dc037fb8599dce564ebdb7e5be9389d882274fd2d68767bcb496221282223515</code>
       </p>
       <p class="after">Check it with <code>sha256sum app-release.apk</code> before installing.<br>
-        <span class="ms" aria-hidden="true">verified_user</span> VirusTotal: <a href="https://www.virustotal.com/gui/file/dc037fb8599dce564ebdb7e5be9389d882274fd2d68767bcb496221282223515">0 of 57 engines</a> &middot;
+        <svg class="ms ico" aria-hidden="true" focusable="false"><use href="#i-verified_user"/></svg> VirusTotal: <a href="https://www.virustotal.com/gui/file/dc037fb8599dce564ebdb7e5be9389d882274fd2d68767bcb496221282223515">0 of 57 engines</a> &middot;
         All releases and release notes: <a href="https://github.com/ziaddotdev/loaders-media-collector/releases">github.com/ziaddotdev/loaders-media-collector/releases</a></p>
     </div>
   </section>
@@ -104,7 +108,7 @@
       <li>
         <div class="v-head"><span class="title-medium">1.0.0</span> <span class="body-medium v-date">18 December 2026</span></div>
         <p class="body-medium">First release. Formats come from the source itself, split video and audio tracks are merged with FFmpeg and the finished file is checked before a download counts as complete, downloads keep running in the background, and the yt-dlp engine updates with a SHA-256 check and rollback. Ships with a library, an in-app browser, and an Arabic and English interface with full RTL layout.</p>
-        <p class="body-medium v-links"><a class="with-icon" href="https://github.com/ziaddotdev/loaders-media-collector/releases/tag/v1.0.0"><span class="ms" aria-hidden="true">description</span>Release notes for 1.0.0</a> &middot; <a href="https://github.com/ziaddotdev/loaders-media-collector/releases/latest/download/app-release.apk">app-release.apk</a></p>
+        <p class="body-medium v-links"><a class="with-icon" href="https://github.com/ziaddotdev/loaders-media-collector/releases/tag/v1.0.0"><svg class="ms ico" aria-hidden="true" focusable="false"><use href="#i-description"/></svg>Release notes for 1.0.0</a> &middot; <a href="https://github.com/ziaddotdev/loaders-media-collector/releases/latest/download/app-release.apk">app-release.apk</a></p>
       </li>
       <!-- New versions: add one <li> here, newest first, with the same v-head / p / v-links shape. -->
     </ol>
@@ -157,8 +161,8 @@
     </div>
     <div class="share-panel" id="share-panel" hidden>
       <div class="share-actions">
-        <button class="btn-tonal" type="button" id="card-single"><span class="ms" aria-hidden="true">image</span>Make a share card</button>
-        <button class="btn-tonal" type="button" id="card-set"><span class="ms" aria-hidden="true">collections</span>Make the 3-card set</button>
+        <button class="btn-tonal" type="button" id="card-single"><svg class="ms ico" aria-hidden="true" focusable="false"><use href="#i-image"/></svg>Make a share card</button>
+        <button class="btn-tonal" type="button" id="card-set"><svg class="ms ico" aria-hidden="true" focusable="false"><use href="#i-collections"/></svg>Make the 3-card set</button>
       </div>
       <p class="share-status" id="share-status">Cards are drawn in this browser at 1200 &times; 630 and saved as PNG. Nothing is uploaded.</p>
       <div class="share-grid" id="share-grid" hidden></div>
@@ -183,15 +187,16 @@
     </div>
   </section>
 
+  </main>
+
   <footer>
-    <p class="signature">Ziad Yahya</p>
     <div class="footer-grid">
       <div>
         {% include_relative _social.html %}
       </div>
       <div>
-        <p><a class="with-icon" href="/"><span class="ms" aria-hidden="true">arrow_back</span>Back to the site</a></p>
-        <p><a class="with-icon" href="https://github.com/ziaddotdev/loaders-media-collector/releases"><span class="ms" aria-hidden="true">new_releases</span>All releases</a></p>
+        <p><a class="with-icon" href="/"><svg class="ms ico" aria-hidden="true" focusable="false"><use href="#i-arrow_back"/></svg>Back to the site</a></p>
+        <p><a class="with-icon" href="https://github.com/ziaddotdev/loaders-media-collector/releases"><svg class="ms ico" aria-hidden="true" focusable="false"><use href="#i-new_releases"/></svg>All releases</a></p>
         <p>Code and issues: <a href="https://github.com/ziaddotdev">github.com/ziaddotdev</a>.</p>
       </div>
     </div>
