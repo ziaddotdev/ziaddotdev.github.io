@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LOADERS - an Android media downloader by Ziad Yahya</title>
 <meta name="description" content="LOADERS saves video and audio from a link on the phone, using yt-dlp and FFmpeg. Version 1.0.0, Android 7.0+, GPL-3.0-or-later.">
-<meta name="theme-color" content="#386A20">
+<meta name="theme-color" content="#101010">
 <link rel="canonical" href="https://ziaddotdev.github.io/loaders.html">
 <link rel="icon" type="image/svg+xml" href="/l-mark.svg">
 <link rel="apple-touch-icon" href="/l-mark-512.png">
@@ -28,292 +28,78 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,500;8..144,700&family=Roboto+Mono:wght@400&display=swap" rel="stylesheet">
-<style>
-/* Material 3 tokens, hand-written (no framework).
-   One seed colour: #386A20. Tonal palette built from its hue; each tone is the
-   HSL lightness whose relative luminance matches CIE L* = tone, so tone 40
-   lands where M3 puts primary in a light scheme. Roles follow M3:
-   primary 40/80, containers 90/30, surface 98/6, on-surface 10/90,
-   on-surface-variant 30/80, outline 50/60. */
-:root {
-    --md-primary: #396A21;
-    --md-on-primary: #FFFFFF;
-    --md-primary-container: #CEEBC0;
-    --md-on-primary-container: #111F0A;
-    --md-secondary: #4E6543;
-    --md-on-secondary: #FFFFFF;
-    --md-secondary-container: #DCE5D8;
-    --md-on-secondary-container: #171D14;
-    --md-tertiary: #396A21;
-    --md-on-tertiary: #FFFFFF;
-    --md-surface: #F9F9F9;
-    --md-on-surface: #1A1C19;
-    --md-surface-variant: #DFE4DD;
-    --md-on-surface-variant: #404A3B;
-    --md-surface-container-lowest: #FFFFFF;
-    --md-surface-container-low: #F3F4F2;
-    --md-surface-container: #EDEEEC;
-    --md-surface-container-high: #E7E9E6;
-    --md-surface-container-highest: #DFE4DD;
-    --md-outline: #6B7C63;
-    --md-outline-variant: #C0C9BC;
-    --md-inverse-surface: #2E312C;
-    --md-inverse-on-surface: #F0F1EF;
-    --md-error: #BA1A1A;
-    --md-on-error: #FFFFFF;
-    --md-error-container: #FFDAD6;
-    --md-on-error-container: #410002;
-    --md-elev-0: none;
-    --md-elev-1: 0 1px 2px rgba(0,0,0,.30), 0 1px 3px 1px rgba(0,0,0,.15);
-    --md-elev-2: 0 1px 2px rgba(0,0,0,.30), 0 2px 6px 2px rgba(0,0,0,.15);
-    --md-shape-xs: 4px; --md-shape-sm: 8px; --md-shape-md: 12px;
-    --md-shape-lg: 16px; --md-shape-xl: 28px; --md-shape-full: 999px;
-    --md-space-1: 8px; --md-space-2: 16px; --md-space-3: 24px;
-    --md-space-4: 32px; --md-space-6: 48px; --md-space-8: 64px;
-    color-scheme: light;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-    --md-primary: #9BD67E;
-    --md-on-primary: #1D3611;
-    --md-primary-container: #2B4F19;
-    --md-on-primary-container: #CEEBC0;
-    --md-secondary: #BACCB2;
-    --md-on-secondary: #283422;
-    --md-secondary-container: #3A4B32;
-    --md-on-secondary-container: #DCE5D8;
-    --md-tertiary: #9BD67E;
-    --md-on-tertiary: #1D3611;
-    --md-surface: #121412;
-    --md-on-surface: #E1E3E0;
-    --md-surface-variant: #404A3B;
-    --md-on-surface-variant: #C0C9BC;
-    --md-surface-container-lowest: #0D0E0D;
-    --md-surface-container-low: #1A1C19;
-    --md-surface-container: #1E201D;
-    --md-surface-container-high: #282B26;
-    --md-surface-container-highest: #323630;
-    --md-outline: #84967C;
-    --md-outline-variant: #404A3B;
-    --md-inverse-surface: #E1E3E0;
-    --md-inverse-on-surface: #2E312C;
-    --md-error: #FFB4AB;
-    --md-on-error: #690005;
-    --md-error-container: #93000A;
-    --md-on-error-container: #FFDAD6;
-      --md-elev-1: 0 1px 3px rgba(0,0,0,.55), 0 1px 2px rgba(0,0,0,.45);
-      --md-elev-2: 0 2px 6px rgba(0,0,0,.55), 0 1px 3px rgba(0,0,0,.45);
-      color-scheme: dark;
-    }
-  }
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0; background: var(--md-surface); color: var(--md-on-surface);
-    font-family: "Roboto Flex", Roboto, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
-    font-size: 16px; line-height: 24px; letter-spacing: .5px;
-    -webkit-font-smoothing: antialiased;
-  }
-  .page { max-width: 720px; margin: 0 auto; padding: 40px 24px 56px; }
-
-  .display-small { font-size: 36px; line-height: 44px; font-weight: 400; letter-spacing: 0; margin: 0 0 8px; }
-  .headline-small { font-size: 24px; line-height: 32px; font-weight: 400; letter-spacing: 0; margin: 0 0 8px; }
-  .title-large { font-size: 22px; line-height: 28px; font-weight: 400; letter-spacing: 0; margin: 0; }
-  .title-medium { font-size: 16px; line-height: 24px; font-weight: 500; letter-spacing: .15px; margin: 0; }
-  .title-small { font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: .1px; margin: 0; }
-  .body-large { font-size: 16px; line-height: 24px; letter-spacing: .5px; margin: 0; }
-  .body-medium { font-size: 14px; line-height: 20px; letter-spacing: .25px; margin: 0; }
-  .body-small { font-size: 12px; line-height: 16px; letter-spacing: .4px; margin: 0; }
-  .label-large { font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: .1px; }
-  .label-medium { font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: .5px; }
-
-  a { color: var(--md-primary); text-underline-offset: 3px; }
-
-
-  /* Material Symbols Outlined, 20dp inline / 24dp in the button */
-  .ms {
-    font-family: "Material Symbols Outlined";
-    font-weight: 400; font-style: normal;
-    font-size: 20px; line-height: 1; letter-spacing: normal; text-transform: none;
-    display: inline-block; white-space: nowrap; word-wrap: normal; direction: ltr;
-    font-feature-settings: "liga"; -webkit-font-smoothing: antialiased;
-    font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
-    vertical-align: -0.15em; user-select: none;
-  }
-  .ms-24 { font-size: 24px; vertical-align: 0; }
-  .ms-32 { font-size: 32px; vertical-align: 0; }
-  .with-icon { display: inline-flex; align-items: center; gap: 8px; flex-wrap: nowrap; white-space: nowrap; max-width: 100%; }
-  .inline-icon { display: inline-block; }
-  .inline-icon .ms { vertical-align: -0.2em; margin-right: 6px; }
-  .title-row { display: flex; align-items: center; gap: 8px; }
-  .app-icon { width: 24px; height: 24px; display: block; }
-  .app-icon-lg { width: 40px; height: 40px; display: block; }
-  .gh-mark { width: 20px; height: 20px; fill: currentColor; display: block; }
-  .section-title.with-icon { margin-top: 32px; }
-  footer .footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
-  footer .footer-links .si { display: inline-flex; align-items: center; gap: 14px; }
-  @media (max-width: 520px) {
-    footer .footer-links { flex-direction: column; align-items: flex-start; gap: 8px; }
-    footer .footer-links .si { gap: 0; }
-    footer .footer-links .sep { display: none; }
-  }
-  .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin: 24px 0 0; }
-  .cta-note { color: var(--md-on-surface-variant); margin: 0; }
-
-  .hero { margin-bottom: 32px; }
-  .role { color: var(--md-on-surface-variant); margin: 0 0 24px; }
-  .intro { color: var(--md-on-surface); max-width: 40rem; }
-
-  .section-title { color: var(--md-on-surface-variant); font-size: 16px; line-height: 24px; margin: 32px 0 12px; }
-
-  .card {
-    display: block; position: relative; overflow: hidden;
-    background: var(--md-surface-container-low); color: inherit; text-decoration: none;
-    border-radius: var(--md-shape-lg); padding: 24px;
-    box-shadow: var(--md-elev-1); transition: box-shadow .2s ease, background .2s ease;
-    margin: 0 0 16px;
-  }
-  .card::after {
-    content: ""; position: absolute; inset: 0; background: var(--md-on-surface);
-    opacity: 0; transition: opacity .15s ease; pointer-events: none;
-  }
-  .card:hover { box-shadow: var(--md-elev-2); background: var(--md-surface-container); }
-  .card:hover::after { opacity: .08; }
-  .card:focus-visible { outline: 3px solid var(--md-secondary); outline-offset: 2px; }
-  .card > * { position: relative; z-index: 1; }
-  .card .meta { color: var(--md-on-surface-variant); margin: 4px 0 16px; }
-  .card .line { color: var(--md-on-surface); font-size: 16px; line-height: 24px; letter-spacing: .25px; margin: 0 0 16px; }
-  .card .go { color: var(--md-primary); display: inline-block; }
-
-  .thumbs { display: flex; gap: 8px; margin: 0 0 16px; }
-  .thumbs img { width: 80px; height: auto; border-radius: var(--md-shape-md); border: 1px solid var(--md-outline-variant); display: block; }
-
-  .btn-filled {
-    display: inline-flex; align-items: center; justify-content: center;
-    position: relative; overflow: hidden;
-    height: 56px; padding: 0 24px; border-radius: var(--md-shape-xl);
-    background: var(--md-primary); color: var(--md-on-primary); text-decoration: none;
-    font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: .1px;
-  }
-  .btn-filled::after {
-    content: ""; position: absolute; inset: 0; background: var(--md-on-primary);
-    opacity: 0; transition: opacity .15s ease;
-  }
-  .btn-filled:hover::after { opacity: .08; }
-  .btn-filled:focus-visible { outline: 3px solid var(--md-secondary); outline-offset: 2px; }
-  .btn-filled:focus-visible::after { opacity: .10; }
-  .btn-filled:active::after { opacity: .10; }
-
-  .panel {
-    background: var(--md-surface-container); border-radius: var(--md-shape-lg);
-    padding: 24px; margin: 24px 0 0; box-shadow: var(--md-elev-1);
-  }
-  .panel .specs { color: var(--md-on-surface-variant); margin: 0 0 24px; }
-  .hash { margin: 24px 0 0; color: var(--md-on-surface-variant); }
-  .hash code {
-    display: block; margin-top: 8px; padding: 8px 12px;
-    font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 12px; line-height: 20px; letter-spacing: .4px;
-    background: var(--md-surface-container-high); color: var(--md-on-surface);
-    border-radius: var(--md-shape-md); word-break: break-all;
-  }
-  .after { color: var(--md-on-surface-variant); margin: 16px 0 0; }
-  .install { color: var(--md-on-surface); margin: 16px 0 0; }
-  .install strong { font-weight: 500; }
-  .share-panel { background: var(--md-surface-container); border-radius: var(--md-shape-lg); padding: 24px; box-shadow: var(--md-elev-1); }
-  .share-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-  .share-panel .btn-filled { border: none; font-family: inherit; cursor: pointer; gap: 8px; }
-  .btn-tonal {
-    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    height: 56px; padding: 0 24px; border-radius: var(--md-shape-xl);
-    background: var(--md-secondary-container); color: var(--md-on-secondary-container);
-    border: none; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 500;
-    letter-spacing: .1px; cursor: pointer; text-decoration: none;
-  }
-  .btn-tonal:hover { filter: brightness(.96); }
-  .btn-tonal:focus-visible { outline: 3px solid var(--md-secondary); outline-offset: 2px; }
-  .share-status { color: var(--md-on-surface-variant); margin: 16px 0 0; }
-  .share-grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin: 16px 0 0; }
-  @media (min-width: 720px) { .share-grid { grid-template-columns: 1fr 1fr; } }
-  .share-card { margin: 0; background: var(--md-surface); border: 1px solid var(--md-outline-variant); border-radius: var(--md-shape-lg); padding: 12px; }
-  .share-card img { width: 100%; height: auto; display: block; border-radius: var(--md-shape-md); border: 1px solid var(--md-outline-variant); }
-  .share-card .caption { color: var(--md-on-surface-variant); margin: 10px 0; }
-  .share-card .share-save { width: 100%; }
-
-  .versions { list-style: none; margin: 0; padding: 0; }
-  .versions > li {
-    background: var(--md-surface-container-low); border-radius: var(--md-shape-lg);
-    padding: 24px; box-shadow: var(--md-elev-1); margin-bottom: 16px;
-  }
-  .v-head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px; }
-  .v-date { color: var(--md-on-surface-variant); }
-  .versions p { margin: 0 0 16px; }
-  .versions .v-links { margin: 0; color: var(--md-on-surface-variant); }
-
-  .shots { display: flex; gap: 16px; flex-wrap: wrap; margin: 0; }
-  .shots figure { margin: 0; width: calc(50% - 8px); min-width: 160px; }
-  .shots img { width: 100%; height: auto; display: block; border-radius: var(--md-shape-md); border: 1px solid var(--md-outline-variant); }
-  .shots figcaption { color: var(--md-on-surface-variant); margin-top: 8px; }
-
-  ul.facts { margin: 0; padding-left: 20px; }
-  ul.facts li { margin-bottom: 8px; }
-
-  ul.social { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 24px; padding: 0; margin: 8px 0 0; }
-
-  .back { display: inline-flex; align-items: center; gap: 8px; color: var(--md-on-surface-variant); text-decoration: none; margin-bottom: 24px; padding: 8px 12px 8px 0; }
-  .back:hover { color: var(--md-primary); }
-
-  footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--md-outline-variant); color: var(--md-on-surface-variant); }
-  footer a { color: var(--md-on-surface-variant); }
-  .footer-signature {
-    display: inline-block; padding: 8px 14px; margin: 0 0 16px;
-    border-radius: var(--md-shape-md); background: #101010; color: #FFD400;
-    font-size: clamp(36px, 8.5vw, 48px); line-height: 1.06;
-    font-weight: 400; letter-spacing: -.01em;
-    text-shadow: 0 0 1px rgba(255, 212, 0, .85), 0 0 12px rgba(255, 212, 0, .7),
-      0 0 26px rgba(255, 212, 0, .44), 0 0 48px rgba(255, 212, 0, .22);
-    box-shadow: 0 0 28px rgba(255, 212, 0, .12);
-    -webkit-user-select: none; user-select: none;
-  }
-  .footer-signature * { -webkit-user-select: none; user-select: none; }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
 <script>document.documentElement.classList.add('js');</script>
-<link rel="stylesheet" href="/motion.css">
-<link rel="stylesheet" href="/about.css">
 </head>
 <body>
-<div class="page">
-  <a class="label-large back" href="/"><span class="ms" aria-hidden="true">arrow_back</span>Ziad Yahya</a>
 
-  <header class="hero">
-    <div class="title-row"><img class="app-icon-lg" src="/l-mark.svg" alt="" width="40" height="40" decoding="async"><h1 class="display-small" style="margin:0">LOADERS</h1><span class="verify" data-repo="ziaddotdev/loaders-media-collector"></span></div>
-    <p class="label-medium role">Android app &middot; Kotlin, Jetpack Compose &middot; yt-dlp and FFmpeg &middot; GPL-3.0-or-later</p>
-    <div class="cta-row">
-      <a class="btn-filled" href="https://github.com/ziaddotdev/loaders-media-collector/releases/latest/download/app-release.apk"><span class="ms ms-24" aria-hidden="true">download</span>Download app-release.apk</a>
-      <p class="body-small cta-note">110 MB &middot; Android 7.0 (API 24) or newer &middot; arm64-v8a or x86_64</p>
+<nav class="nav" id="site-nav" aria-label="Sections">
+  <ul class="nav-list">
+    <li><a class="nav-link" href="/"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10.6 12 3.5l9 7.1V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span><span class="nav-txt">Site</span></a></li>
+    <li><a class="nav-link" href="#versions" data-target="versions"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 7.5V12l3 2"/><circle cx="12" cy="12" r="8.5"/></svg></span><span class="nav-txt">Versions</span></a></li>
+    <li><a class="nav-link" href="#shots" data-target="shots"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m6 16 3.5-4 2.5 3 2-2.5L18 16"/></svg></span><span class="nav-txt">Screens</span></a></li>
+    <li><a class="nav-link" href="#share" data-target="share"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="17" cy="6.5" r="2.5"/><circle cx="7" cy="12" r="2.5"/><circle cx="17" cy="17.5" r="2.5"/><path d="m9.2 10.8 5.6-3.1M9.2 13.2l5.6 3.1"/></svg></span><span class="nav-txt">Share</span></a></li>
+  </ul>
+</nav>
+
+<div class="wrap">
+
+  <a class="back" href="/"><span class="ms" aria-hidden="true">arrow_back</span>Ziad Yahya</a>
+
+  <section class="hero" id="top">
+    <p class="hero-kicker">Android app &middot; GPL-3.0-or-later</p>
+    <div class="hero-row">
+      <div>
+        <div class="title-row">
+          <h1 class="hero-name with-mark"><img class="app-mark" src="/l-mark.svg" alt="" width="52" height="52" decoding="async">LOADERS</h1>
+          <span class="verify" data-repo="ziaddotdev/loaders-media-collector"></span>
+        </div>
+      </div>
+      <div class="hero-side">
+        <p class="hero-role">Saves video and audio from a link, on the phone.</p>
+        <p class="hero-lead">Extraction runs on the device through <b>yt-dlp and FFmpeg</b> bundled with the app. No account, no backend, no analytics.</p>
+        <div class="cta-row">
+          <a class="btn-filled" href="https://github.com/ziaddotdev/loaders-media-collector/releases/latest/download/app-release.apk">
+            <span class="ms" aria-hidden="true">download</span>
+            <span>Download app-release.apk</span>
+          </a>
+          <p class="cta-note">110 MB &middot; Android 7.0 (API 24)+ &middot; arm64-v8a or x86_64</p>
+        </div>
+      </div>
     </div>
-  </header>
+  </section>
 
-  <main>
-    <p class="body-large" style="margin-bottom:16px">LOADERS saves video and audio from a link, on the phone. Paste a link, see the formats the source actually returns, pick one, and keep the file. Extraction runs on the device through yt-dlp and FFmpeg bundled with the app. No account, no backend, no analytics.</p>
+  <section class="sec" id="release">
+    <div class="sec-head">
+      <p class="eyebrow">Release</p>
+      <h2 class="sec-title">Version 1.0.0</h2>
+    </div>
+
+    <p class="body-large">LOADERS saves video and audio from a link, on the phone. Paste a link, see the formats the source actually returns, pick one, and keep the file. Extraction runs on the device through yt-dlp and FFmpeg bundled with the app. No account, no backend, no analytics.</p>
     <p class="body-large">The format sheet lists what the source returned for that link: resolution, frame rate, codec, container and approximate size. Split video and audio tracks are muxed with FFmpeg, and the finished file is checked for a video and an audio track before the download counts as complete. Downloads continue in a foreground service you can pause, resume or cancel, and a failed merge keeps its temporary files so it can be retried. The yt-dlp engine updates from its official releases, checked against the published SHA-256 and rolled back if a new version fails a health check.</p>
 
     <div class="panel reveal">
-      <p class="body-medium specs">Version 1.0.0 &middot; released 18 December 2026 &middot; 110 MB &middot; Android 7.0 (API 24) or newer &middot; arm64-v8a or x86_64</p>
-      <p class="body-medium install"><strong>How to install:</strong> download the APK on your phone, open the file, and allow installs from this source when Android asks. Android 7.0 (API 24) or newer, arm64-v8a or x86_64.</p>
-      <p class="body-medium after">Free software under GPL-3.0. The full source is in <a href="https://github.com/ziaddotdev/loaders-media-collector">this repository</a>.</p>
-      <p class="body-medium after">No account, no backend, no analytics.</p>
-      <p class="body-small hash">SHA-256 of app-release.apk
+      <p class="specs">Version 1.0.0 &middot; released 18 December 2026 &middot; 110 MB &middot; Android 7.0 (API 24) or newer &middot; arm64-v8a or x86_64</p>
+      <p class="install"><strong>How to install:</strong> download the APK on your phone, open the file, and allow installs from this source when Android asks. Android 7.0 (API 24) or newer, arm64-v8a or x86_64.</p>
+      <p class="after">Free software under GPL-3.0. The full source is in <a href="https://github.com/ziaddotdev/loaders-media-collector">this repository</a>.</p>
+      <p class="after">No account, no backend, no analytics.</p>
+      <p class="hash">SHA-256 of app-release.apk
         <code>dc037fb8599dce564ebdb7e5be9389d882274fd2d68767bcb496221282223515</code>
       </p>
-      <p class="body-medium after">Check it with <code>sha256sum app-release.apk</code> before installing.<br>
-        <span class="ms" aria-hidden="true">verified_user</span>VirusTotal: <a href="https://www.virustotal.com/gui/file/dc037fb8599dce564ebdb7e5be9389d882274fd2d68767bcb496221282223515">0 of 57 engines</a> &middot;
+      <p class="after">Check it with <code>sha256sum app-release.apk</code> before installing.<br>
+        <span class="ms" aria-hidden="true">verified_user</span> VirusTotal: <a href="https://www.virustotal.com/gui/file/dc037fb8599dce564ebdb7e5be9389d882274fd2d68767bcb496221282223515">0 of 57 engines</a> &middot;
         All releases and release notes: <a href="https://github.com/ziaddotdev/loaders-media-collector/releases">github.com/ziaddotdev/loaders-media-collector/releases</a></p>
     </div>
+  </section>
 
-    <h2 class="title-small section-title with-icon reveal"><span class="ms" aria-hidden="true">history</span>Version history</h2>
+  <section class="sec" id="versions">
+    <div class="sec-head">
+      <p class="eyebrow">History</p>
+      <h2 class="sec-title">Version history</h2>
+    </div>
     <ol class="versions" id="version-list" data-source="static">
       <li>
         <div class="v-head"><span class="title-medium">1.0.0</span> <span class="body-medium v-date">18 December 2026</span></div>
@@ -322,29 +108,39 @@
       </li>
       <!-- New versions: add one <li> here, newest first, with the same v-head / p / v-links shape. -->
     </ol>
+  </section>
 
-    <h2 class="title-small section-title reveal">Screenshots</h2>
+  <section class="sec" id="shots">
+    <div class="sec-head">
+      <p class="eyebrow">Screens</p>
+      <h2 class="sec-title">Screenshots</h2>
+    </div>
     <div class="shots reveal">
       <figure>
         <img src="/shot-home.jpg" alt="LOADERS home screen with the search or media link field, the saved library and the ready state" width="720" height="1600" loading="lazy" decoding="async">
-        <figcaption class="body-small">Home: search or paste a link, the saved library, and the ready state.</figcaption>
+        <figcaption>Home: search or paste a link, the saved library, and the ready state.</figcaption>
       </figure>
       <figure>
         <img src="/shot-downloads.jpg" alt="LOADERS Downloads and Library screen listing completed downloads with their size and length" width="720" height="1600" loading="lazy" decoding="async">
-        <figcaption class="body-small">Downloads and Library, with the All, Active, Library and Failed filters.</figcaption>
+        <figcaption>Downloads and Library, with the All, Active, Library and Failed filters.</figcaption>
       </figure>
       <figure>
         <img src="/shot-browser.jpg" alt="LOADERS in-app browser screen with the URL field, new tab and private tab" width="720" height="1600" loading="lazy" decoding="async">
-        <figcaption class="body-small">The in-app browser, with new and private tabs and bookmarks.</figcaption>
+        <figcaption>The in-app browser, with new and private tabs and bookmarks.</figcaption>
       </figure>
       <figure>
         <img src="/shot-settings.jpg" alt="LOADERS Settings screen with appearance and language, downloads and storage, updates, and the licence" width="720" height="1600" loading="lazy" decoding="async">
-        <figcaption class="body-small">Settings: appearance and language, downloads and storage, updates, licence.</figcaption>
+        <figcaption>Settings: appearance and language, downloads and storage, updates, licence.</figcaption>
       </figure>
     </div>
+  </section>
 
-    <h2 class="title-small section-title reveal">What 1.0.0 does</h2>
-    <ul class="facts body-large">
+  <section class="sec" id="features">
+    <div class="sec-head">
+      <p class="eyebrow">Features</p>
+      <h2 class="sec-title">What 1.0.0 does</h2>
+    </div>
+    <ul class="facts body-large reveal">
       <li>Formats come from the source: resolution, frame rate, codec, container and approximate size, with best available, best MP4, audio only, or a manual pick from the real list.</li>
       <li>Separate video and audio tracks are merged with FFmpeg, and the finished file is checked before the download counts as complete.</li>
       <li>Background downloads with pause, resume, cancel and retry from the notification; partial downloads resume when the source supports it.</li>
@@ -352,29 +148,62 @@
       <li>In-app browser with tabs, bookmarks, history, JavaScript and cookie switches, and a private tab.</li>
       <li>Arabic and English interface with full RTL layout, and light, dark or system theme.</li>
     </ul>
+  </section>
 
-    <h2 class="title-small section-title with-icon reveal"><span class="ms" aria-hidden="true">share</span>Share this release</h2>
+  <section class="sec" id="share">
+    <div class="sec-head">
+      <p class="eyebrow">Share</p>
+      <h2 class="sec-title">Share this release</h2>
+    </div>
     <div class="share-panel" id="share-panel" hidden>
       <div class="share-actions">
-        <button class="btn-tonal" type="button" id="card-single"><span class="ms ms-24" aria-hidden="true">image</span>Make a share card</button>
-        <button class="btn-tonal" type="button" id="card-set"><span class="ms ms-24" aria-hidden="true">collections</span>Make the 3-card set</button>
+        <button class="btn-tonal" type="button" id="card-single"><span class="ms" aria-hidden="true">image</span>Make a share card</button>
+        <button class="btn-tonal" type="button" id="card-set"><span class="ms" aria-hidden="true">collections</span>Make the 3-card set</button>
       </div>
-      <p class="body-small share-status" id="share-status">Cards are drawn in this browser at 1200 &times; 630 and saved as PNG. Nothing is uploaded.</p>
+      <p class="share-status" id="share-status">Cards are drawn in this browser at 1200 &times; 630 and saved as PNG. Nothing is uploaded.</p>
       <div class="share-grid" id="share-grid" hidden></div>
     </div>
+  </section>
 
-    <h2 class="title-small section-title reveal">Source and licence</h2>
-    <p class="body-large">LOADERS is free software under the GNU General Public License v3.0 or later. The full source is at <a class="inline-icon" href="https://github.com/ziaddotdev/loaders-media-collector"><span class="ms" aria-hidden="true">code</span>github.com/ziaddotdev/loaders-media-collector</a>.</p>
-  </main>
+  <section class="sec" id="source">
+    <div class="sec-head">
+      <p class="eyebrow">Source</p>
+      <h2 class="sec-title">Source and licence</h2>
+    </div>
+    <p class="body-large">LOADERS is free software under the GNU General Public License v3.0 or later. The full source is at <a href="https://github.com/ziaddotdev/loaders-media-collector">github.com/ziaddotdev/loaders-media-collector</a>.</p>
+  </section>
 
-    {% include_relative _about.html %}
-  <footer class="reveal">
-    <p class="footer-signature">Ziad Yahya</p>
-    {% include_relative _social.html %}
-    <p class="body-medium footer-links"><span class="si"><a class="with-icon" href="/"><span class="ms" aria-hidden="true">arrow_back</span>Back to the site</a><span class="sep">&middot;</span></span> <span class="si"><a class="with-icon" href="https://github.com/ziaddotdev/loaders-media-collector/releases">Releases<span class="ms" aria-hidden="true">open_in_new</span></a><span class="sep">&middot;</span></span> <a class="with-icon" href="https://github.com/ziaddotdev">github.com/ziaddotdev<span class="ms" aria-hidden="true">open_in_new</span></a></p>
+  <section class="sec" id="about">
+    <div class="sec-head">
+      <p class="eyebrow">About</p>
+      <h2 class="sec-title">Who I am</h2>
+    </div>
+    <div id="about-body">
+      {% include_relative _about.html %}
+    </div>
+  </section>
+
+  <footer>
+    <p class="signature">Ziad Yahya</p>
+    <div class="footer-grid">
+      <div>
+        {% include_relative _social.html %}
+      </div>
+      <div>
+        <p><a class="with-icon" href="/"><span class="ms" aria-hidden="true">arrow_back</span>Back to the site</a></p>
+        <p><a class="with-icon" href="https://github.com/ziaddotdev/loaders-media-collector/releases"><span class="ms" aria-hidden="true">new_releases</span>All releases</a></p>
+        <p>Code and issues: <a href="https://github.com/ziaddotdev">github.com/ziaddotdev</a>.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Ziad Yahya</span>
+      <span>LOADERS 1.0.0 &middot; GPL-3.0-or-later</span>
+    </div>
   </footer>
+
 </div>
-<script src="cards.js" defer></script>
+
+<script src="/cards.js" defer></script>
 <script src="/verify.js" defer></script>
 <script src="/motion.js" defer></script>
 </body>

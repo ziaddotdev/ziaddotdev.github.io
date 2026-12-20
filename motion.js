@@ -1,43 +1,92 @@
-/* Reveals and the page-leave fade. No scroll listeners: the browser's
-   IntersectionObserver does the work off the main thread, and the whole
-   file is ~1KB so there is no library to download. */
+/* Page behaviour, in one small file: reveals, the nav scroll spy, the
+   accordion, and the fade before a same-origin navigation.
+
+   Nothing here is needed for the page to read or work: reveals are gated on
+   html.js, the accordion opens on first click, and the nav is plain anchors. */
 (function () {
   var root = document.documentElement;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var targets = document.querySelectorAll('.reveal');
+
+  /* ---------- reveals ---------- */
+  var targets = [].slice.call(document.querySelectorAll('.reveal'));
 
   function showAll() {
     for (var i = 0; i < targets.length; i++) targets[i].classList.add('is-in');
   }
 
-  if (reduce.matches || !('IntersectionObserver' in window)) {
-    showAll();
-  } else {
-    var io = new IntersectionObserver(function (entries) {
-      for (var i = 0; i < entries.length; i++) {
-        if (entries[i].isIntersecting) {
-          entries[i].target.classList.add('is-in');
-          io.unobserve(entries[i].target);
-        }
-      }
-    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
-    for (var j = 0; j < targets.length; j++) io.observe(targets[j]);
-    /* Safety net: if anything above the fold is still hidden after a
-       moment, show it rather than leave the page looking empty. */
-    setTimeout(function () {
-      for (var k = 0; k < targets.length; k++) {
-        var r = targets[k].getBoundingClientRect();
-        if (!targets[k].classList.contains('is-in') && r.top < window.innerHeight) {
-          targets[k].classList.add('is-in');
-        }
-      }
-    }, 1200);
+  /* Read positions once per frame rather than trusting an observer callback:
+     a fast scroll or a jump can skip a frame, and content must never stay
+     invisible because of it. */
+  function revealPass() {
+    if (reduce.matches) { showAll(); return; }
+    var limit = window.innerHeight * 0.94;
+    for (var i = 0; i < targets.length; i++) {
+      var el = targets[i];
+      if (el.classList.contains('is-in')) continue;
+      var r = el.getBoundingClientRect();
+      if (r.top < limit && r.bottom > 0) el.classList.add('is-in');
+    }
   }
 
+  if (reduce.matches) showAll();
   reduce.addEventListener('change', function () { if (reduce.matches) showAll(); });
 
-  /* Same-origin navigation fades out first. Never for new tabs, downloads,
-     in-page anchors, modified clicks, or anyone who asked for less motion. */
+  /* ---------- nav: stuck state and scroll spy ---------- */
+  var nav = document.getElementById('site-nav');
+  var links = nav ? [].slice.call(nav.querySelectorAll('.nav-link[data-target]')) : [];
+  var sections = links.map(function (a) {
+    return document.getElementById(a.getAttribute('data-target'));
+  });
+  var ticking = false;
+
+  function sync() {
+    ticking = false;
+    revealPass();
+    if (!nav) return;
+    nav.classList.toggle('is-stuck', window.scrollY > 8);
+
+    var active = -1;
+    var line = window.scrollY + window.innerHeight * 0.35;
+    for (var i = 0; i < sections.length; i++) {
+      if (sections[i] && sections[i].offsetTop <= line) active = i;
+    }
+    for (var n = 0; n < links.length; n++) {
+      links[n].classList.toggle('is-active', n === active);
+    }
+  }
+
+  function request() {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(sync);
+  }
+
+  window.addEventListener('scroll', request, { passive: true });
+  window.addEventListener('resize', request);
+  window.addEventListener('load', request);
+  sync();
+
+  /* ---------- accordion ---------- */
+  var faqButtons = [].slice.call(document.querySelectorAll('.faq-btn'));
+  faqButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var item = btn.closest('.faq-item');
+      if (!item) return;
+      var open = item.classList.contains('is-open');
+      var list = item.parentNode;
+      [].slice.call(list.querySelectorAll('.faq-item')).forEach(function (other) {
+        other.classList.remove('is-open');
+        var b = other.querySelector('.faq-btn');
+        if (b) b.setAttribute('aria-expanded', 'false');
+      });
+      if (!open) {
+        item.classList.add('is-open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+
+  /* ---------- fade out before a same-origin navigation ---------- */
   document.addEventListener('click', function (ev) {
     if (ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
     if (reduce.matches) return;

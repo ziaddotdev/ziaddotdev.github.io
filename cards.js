@@ -7,13 +7,15 @@
   var SITE = "ziaddotdev.github.io";
   var REQUIREMENTS = "Android 7.0+ \u00b7 arm64-v8a, x86_64";
 
+  /* The share cards follow the site's palette: charcoal, one yellow accent,
+     light grey type. Kept here so a card looks like the page it came from. */
   var C = {
-    surface: "#F9F9F9",
-    panel: "#EEF0EA",
-    on: "#1A1C19",
-    variant: "#424940",
-    primary: "#386A20",
-    outline: "#C2C9BD"
+    surface: "#101010",
+    panel: "#171717",
+    on: "#DFDFDF",
+    variant: "#9C9C9C",
+    primary: "#FFD400",
+    outline: "#2A2A2A"
   };
 
   function esc(s) {
@@ -232,7 +234,7 @@
 
     // eyebrow
     ctx.fillStyle = C.primary;
-    ctx.font = '500 20px "Roboto Flex", Roboto, system-ui, sans-serif';
+    ctx.font = '500 20px "Montserrat", -apple-system, system-ui, sans-serif';
     ctx.textBaseline = "alphabetic";
     var eyebrow = String(spec.eyebrow || "").toUpperCase();
     var ex = PAD;
@@ -253,7 +255,7 @@
 
     // wordmark
     ctx.fillStyle = C.on;
-    ctx.font = '700 76px "Roboto Flex", Roboto, system-ui, sans-serif';
+    ctx.font = '700 76px "Montserrat", -apple-system, system-ui, sans-serif';
     ctx.fillText("LOADERS", PAD + (assets.icon ? 96 : 0), iconY + 62);
 
     var bodyTop = 320;
@@ -264,7 +266,7 @@
       var sizes = [26, 25, 24, 23, 22, 21, 20];
       for (var si = 0; si < sizes.length && !chosen; si++) {
         var size = sizes[si];
-        ctx.font = '400 ' + size + 'px "Roboto Flex", Roboto, system-ui, sans-serif';
+        ctx.font = '400 ' + size + 'px "Montserrat", -apple-system, system-ui, sans-serif';
         var lineH = Math.round(size * 1.35);
         var gap = 16;
         var blocks = bullets.map(function (b) { return wrapLines(ctx, b, textMax, 3); });
@@ -274,7 +276,7 @@
       }
       if (!chosen) {
         var size2 = 20;
-        ctx.font = '400 ' + size2 + 'px "Roboto Flex", Roboto, system-ui, sans-serif';
+        ctx.font = '400 ' + size2 + 'px "Montserrat", -apple-system, system-ui, sans-serif';
         var lineH2 = Math.round(size2 * 1.35);
         var gap2 = 16;
         var blocks2 = bullets.map(function (b) {
@@ -289,7 +291,7 @@
         chosen = { size: size2, lineH: lineH2, gap: gap2, blocks: blocks2 };
       }
 
-      ctx.font = '400 ' + chosen.size + 'px "Roboto Flex", Roboto, system-ui, sans-serif';
+      ctx.font = '400 ' + chosen.size + 'px "Montserrat", -apple-system, system-ui, sans-serif';
       var y = 300;
       chosen.blocks.forEach(function (bl) {
         ctx.fillStyle = C.primary;
@@ -305,16 +307,16 @@
       });
     } else {
       ctx.fillStyle = C.on;
-      ctx.font = '700 64px "Roboto Flex", Roboto, system-ui, sans-serif';
+      ctx.font = '700 64px "Montserrat", -apple-system, system-ui, sans-serif';
       ctx.fillText("v" + spec.version, PAD, bodyTop + 10);
       ctx.fillStyle = C.variant;
-      ctx.font = '400 28px "Roboto Flex", Roboto, system-ui, sans-serif';
+      ctx.font = '400 28px "Montserrat", -apple-system, system-ui, sans-serif';
       if (spec.date) ctx.fillText(spec.date, PAD, bodyTop + 62);
-      ctx.font = '400 24px "Roboto Flex", Roboto, system-ui, sans-serif';
+      ctx.font = '400 24px "Montserrat", -apple-system, system-ui, sans-serif';
       if (spec.keyLine) ctx.fillText(spec.keyLine, PAD, bodyTop + 110);
       if (spec.summary) {
         ctx.fillStyle = C.variant;
-        ctx.font = '400 22px "Roboto Flex", Roboto, system-ui, sans-serif';
+        ctx.font = '400 22px "Montserrat", -apple-system, system-ui, sans-serif';
         var sum = wrapLines(ctx, spec.summary, textMax, 3);
         var sy = bodyTop + 160;
         sum.lines.forEach(function (ln) {
@@ -326,12 +328,12 @@
 
     // footer
     ctx.fillStyle = C.primary;
-    ctx.font = '500 22px "Roboto Flex", Roboto, system-ui, sans-serif';
+    ctx.font = '500 22px "Montserrat", -apple-system, system-ui, sans-serif';
     ctx.fillText(SITE, PAD, H - 56);
 
     if (spec.total > 1) {
       ctx.fillStyle = C.variant;
-      ctx.font = '500 20px "Roboto Flex", Roboto, system-ui, sans-serif';
+      ctx.font = '500 20px "Montserrat", -apple-system, system-ui, sans-serif';
       ctx.textAlign = "right";
       ctx.fillText(spec.index + " of " + spec.total, (showShot ? px : W - PAD) - (showShot ? 40 : 0), H - 56);
       ctx.textAlign = "left";
@@ -434,9 +436,9 @@
   function fontsReady() {
     if (!document.fonts || !document.fonts.load) return Promise.resolve();
     return Promise.all([
-      document.fonts.load('700 76px "Roboto Flex"'),
-      document.fonts.load('400 26px "Roboto Flex"'),
-      document.fonts.load('500 20px "Roboto Flex"')
+      document.fonts.load('700 76px "Montserrat"'),
+      document.fonts.load('400 26px "Montserrat"'),
+      document.fonts.load('500 20px "Montserrat"')
     ]).catch(function () {});
   }
 
