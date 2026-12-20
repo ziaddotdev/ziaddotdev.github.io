@@ -253,6 +253,7 @@
 
   footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--md-outline-variant); color: var(--md-on-surface-variant); }
   footer a { color: var(--md-on-surface-variant); }
+  .footer-signature { font-size: clamp(36px, 8.5vw, 44px); line-height: 1.06; font-weight: 400; letter-spacing: -.01em; color: var(--md-on-surface); margin: 0 0 16px; }
 </style>
 <script>document.documentElement.classList.add('js');</script>
 <link rel="stylesheet" href="/motion.css">
@@ -307,6 +308,7 @@
   {% include_relative _about.html %}
   </div>
   <footer class="reveal">
+    <p class="footer-signature">Ziad Yahya</p>
     {% include_relative _social.html %}
     <p class="body-medium">Code and issues: <span class="nw"><a class="with-icon" href="https://github.com/ziaddotdev">github.com/ziaddotdev<span class="ms" aria-hidden="true">open_in_new</span></a>.</span> The fastest way to reach me is an issue or a pull request on either repository.</p>
   </footer>
