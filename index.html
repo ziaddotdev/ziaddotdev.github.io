@@ -8,8 +8,9 @@
 <title>Ziad Yahya - Android and full-stack web developer</title>
 <meta name="description" content="Ziad Yahya, Android and full-stack web developer in El-Tell El-Kebir, Ismailia. LOADERS, a media downloader that runs yt-dlp and FFmpeg on the phone, and ytdlp-android-kit.">
 <meta name="theme-color" content="#386A20">
-<link rel="icon" type="image/png" href="https://raw.githubusercontent.com/ziaddotdev/loaders-media-collector/main/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png">
-<link rel="apple-touch-icon" href="https://raw.githubusercontent.com/ziaddotdev/loaders-media-collector/main/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png">
+<link rel="canonical" href="https://ziaddotdev.github.io/">
+<link rel="icon" type="image/svg+xml" href="/l-mark.svg">
+<link rel="apple-touch-icon" href="/l-mark-512.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ziad Yahya">
 <meta property="og:title" content="Ziad Yahya - Android and full-stack web developer">
@@ -23,6 +24,7 @@
 <meta name="twitter:title" content="Ziad Yahya - Android and full-stack web developer">
 <meta name="twitter:description" content="Android and full-stack web developer in El-Tell El-Kebir, Ismailia. LOADERS, a media downloader that runs yt-dlp and FFmpeg on the phone, and ytdlp-android-kit, its engine as a library.">
 <meta name="twitter:image" content="https://ziaddotdev.github.io/og.png">
+<meta name="twitter:image:alt" content="LOADERS, an Android media downloader by Ziad Yahya">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -158,7 +160,7 @@
   .hero-place { color: var(--md-on-surface-variant); margin: 0 0 18px; }
   .hero-pitch { color: var(--md-on-surface); max-width: 32ch; margin: 0 0 20px; }
   .section-nav { display: flex; flex-wrap: wrap; gap: 6px 18px; }
-  .section-nav a { color: var(--md-on-surface-variant); text-decoration: none; font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: .5px; padding-bottom: 2px; border-bottom: 1px solid transparent; }
+  .section-nav a { color: var(--md-on-surface-variant); text-decoration: none; font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: .5px; padding: 6px 0 2px; border-bottom: 1px solid transparent; }
   .section-nav a:hover, .section-nav a:focus-visible { color: var(--md-primary); border-bottom-color: var(--md-primary); }
   .hero-prose { color: var(--md-on-surface-variant); }
   .hero-prose p { margin: 0 0 14px; }
@@ -166,7 +168,7 @@
   #projects, #about { scroll-margin-top: 24px; }
   @media (min-width: 880px) {
     .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; margin-bottom: 48px; }
-    .section-nav { flex-direction: column; gap: 10px; align-items: flex-start; }
+    .section-nav { flex-direction: column; gap: 4px; align-items: flex-start; }
   }
 
   .section-title { color: var(--md-on-surface-variant); font-size: 16px; line-height: 24px; margin: 32px 0 12px; }
@@ -193,7 +195,7 @@
   .card .go { color: var(--md-primary); display: inline-flex; align-items: center; gap: 6px; }
 
   .thumbs { display: flex; gap: 8px; margin: 0 0 16px; }
-  .thumbs img { width: 140px; height: auto; border-radius: var(--md-shape-md); border: 1px solid var(--md-outline-variant); display: block; }
+  .thumbs img { width: 140px; max-width: calc(50% - 4px); height: auto; border-radius: var(--md-shape-md); border: 1px solid var(--md-outline-variant); display: block; }
   @media (min-width: 600px) { .thumbs img { width: 200px; } }
 
   .btn-filled {
@@ -251,6 +253,7 @@
 
   footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--md-outline-variant); color: var(--md-on-surface-variant); }
   footer a { color: var(--md-on-surface-variant); }
+  .footer-signature { font-size: clamp(36px, 8.5vw, 44px); line-height: 1.06; font-weight: 400; letter-spacing: -.01em; color: var(--md-on-surface); margin: 0 0 16px; }
 </style>
 <script>document.documentElement.classList.add('js');</script>
 <link rel="stylesheet" href="/motion.css">
@@ -278,12 +281,12 @@
     <h2 class="title-small section-title reveal" id="projects">Projects</h2>
 
     <div class="card reveal">
-      <h3 class="headline-small title-row"><svg class="app-icon" viewBox="0 0 100 100" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" fill-rule="evenodd" d="M0 0 100 0 100 100 0 100Z M51.74 12.33 59.72 13.54 66.67 16.15 72.74 19.97 75.52 22.4 75.52 22.92 69.79 28.82 69.1 28.99 65.45 26.04 61.63 23.96 57.12 22.4 51.56 21.7 51.04 21.18 51.04 12.67Z M46.88 12.5 48.78 12.67 48.44 21.53 44.62 21.88 39.41 23.44 34.38 26.04 31.08 28.82 30.21 28.65 24.65 22.92 24.65 22.4 28.12 19.44 33.68 16.15 40.8 13.54Z M22.57 24.48 26.56 28.12 28.82 31.08 25.69 34.9 22.92 40.62 21.53 48.44 12.67 48.78 13.02 43.23 15.1 36.11 18.4 29.69Z M77.08 24.48 77.6 24.48 80.56 27.95 84.55 34.9 86.98 42.53 87.67 47.92 87.33 48.96 78.47 48.78 77.95 44.27 76.56 39.58 73.96 34.55 71.18 31.25 71.18 30.38Z M41.49 29.86 42.19 29.86 49.65 37.67 50.35 37.67 57.81 29.86 58.51 29.86 58.51 51.91 67.88 52.26 67.71 53.12 50.52 70.31 49.48 70.31 32.12 52.78 32.29 52.08 41.49 51.91Z M41.67 55.56 39.76 55.73 49.65 65.8 50.35 65.8 60.07 56.08 60.07 55.38 55.9 55.56 55.21 55.03 55.21 37.5 50.17 42.36 44.79 37.5 44.79 55.03 44.1 55.56Z M12.67 51.04 21.53 51.22 22.05 55.73 23.61 60.76 25.52 64.58 28.99 69.1 22.92 75.52 22.4 75.52 19.44 72.05 15.1 64.24 13.02 57.47Z M78.82 51.04 87.33 51.04 87.67 52.08 86.46 59.72 84.38 65.45 80.56 72.05 77.6 75.52 76.91 75.52 71.01 69.1 73.26 66.49 76.04 61.63 77.43 57.81 78.3 51.74Z M30.56 71.01 35.42 74.48 39.24 76.39 44.27 77.95 48.78 78.47 48.96 87.33 47.92 87.67 42.53 86.98 36.63 85.24 31.77 82.99 25.52 78.65 24.48 77.08Z M69.1 71.01 69.79 71.18 75.52 77.08 74.31 78.82 68.58 82.81 63.02 85.42 54.34 87.5 51.04 87.33 51.22 78.47 55.73 77.95 60.76 76.39 64.58 74.48Z"/></svg><a class="card-link" href="/loaders.html">LOADERS</a><span class="verify" data-repo="ziaddotdev/loaders-media-collector"></span></h3>
+      <h3 class="headline-small title-row"><img class="app-icon" src="/l-mark.svg" alt="" width="24" height="24" decoding="async"><a class="card-link" href="/loaders.html">LOADERS</a><span class="verify" data-repo="ziaddotdev/loaders-media-collector"></span></h3>
       <p class="body-large desc">Saves video and audio from a link, on the phone.</p>
       <ul class="tags"><li>Kotlin</li><li>Jetpack Compose</li><li>yt-dlp + FFmpeg</li></ul>
       <div class="thumbs">
-        <img src="https://raw.githubusercontent.com/ziaddotdev/loaders-media-collector/main/docs/screenshot-home-engine.png" alt="LOADERS home screen showing engine status and a media URL field" loading="lazy">
-        <img src="https://raw.githubusercontent.com/ziaddotdev/loaders-media-collector/main/docs/screenshot-home-browser.png" alt="LOADERS home screen with search and the in-app browser" loading="lazy">
+        <img src="/shot-home.jpg" alt="LOADERS home screen with the search or media link field, the saved library and the ready state" width="720" height="1600" loading="lazy" decoding="async">
+        <img src="/shot-downloads.jpg" alt="LOADERS Downloads and Library screen listing completed downloads with their size and length" width="720" height="1600" loading="lazy" decoding="async">
       </div>
       <div class="foot">
         <span class="specs body-small">v1.0.0 &middot; 110 MB &middot; Android 7.0+ &middot; arm64-v8a, x86_64</span>
@@ -305,6 +308,7 @@
   {% include_relative _about.html %}
   </div>
   <footer class="reveal">
+    <p class="footer-signature">Ziad Yahya</p>
     {% include_relative _social.html %}
     <p class="body-medium">Code and issues: <span class="nw"><a class="with-icon" href="https://github.com/ziaddotdev">github.com/ziaddotdev<span class="ms" aria-hidden="true">open_in_new</span></a>.</span> The fastest way to reach me is an issue or a pull request on either repository.</p>
   </footer>
