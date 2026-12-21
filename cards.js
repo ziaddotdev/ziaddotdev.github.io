@@ -4,7 +4,7 @@
   var REPO = "ziaddotdev/loaders-media-collector";
   var ICON = "/l-mark-512.png";
   var SHOT = "/shot-home.jpg";
-  var SITE = "ziaddotdev.github.io";
+  var SITE = "ziad.devs.li";
   var REQUIREMENTS = "Android 7.0+ \u00b7 arm64-v8a, x86_64";
 
   /* The share cards follow the site's palette: charcoal, one yellow accent,
