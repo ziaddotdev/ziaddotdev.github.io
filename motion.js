@@ -51,7 +51,10 @@
       if (sections[i] && sections[i].offsetTop <= line) active = i;
     }
     for (var n = 0; n < links.length; n++) {
-      links[n].classList.toggle('is-active', n === active);
+      var on = n === active;
+      links[n].classList.toggle('is-active', on);
+      if (on) links[n].setAttribute('aria-current', 'location');
+      else links[n].removeAttribute('aria-current');
     }
   }
 
@@ -86,6 +89,14 @@
     });
   });
 
+  /* ---------- the fade must never outlive the navigation ---------- */
+  /* Coming back to a page from the back/forward cache restores the DOM as it
+     was left, class included. Without this, pressing Back returned to a page
+     whose body was still at opacity 0: a blank site. */
+  function clearLeaving() { root.classList.remove('leaving'); }
+  window.addEventListener('pageshow', clearLeaving);
+  window.addEventListener('pagehide', clearLeaving);
+
   /* ---------- fade out before a same-origin navigation ---------- */
   document.addEventListener('click', function (ev) {
     if (ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
@@ -98,6 +109,8 @@
     if (el.host !== window.location.host) return;
     ev.preventDefault();
     root.classList.add('leaving');
+    /* If the navigation never happens, the page must not stay faded out. */
+    setTimeout(clearLeaving, 1500);
     setTimeout(function () { window.location.href = el.href; }, 140);
   }, false);
 })();
