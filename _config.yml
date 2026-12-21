@@ -1,0 +1,7 @@
+# GitHub Pages (Jekyll) configuration.
+#
+# Jekyll leaves out files and directories whose names start with a dot. The
+# Digital Asset Links statement for the LOADERS Android app has to be served at
+# /.well-known/assetlinks.json, so that directory is included explicitly.
+include:
+  - .well-known
