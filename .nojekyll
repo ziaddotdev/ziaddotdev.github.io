@@ -1,0 +1,2 @@
+# Tells GitHub Pages to serve this site as-is, without running Jekyll.
+# Required so dot-directories such as /.well-known/ are published.
