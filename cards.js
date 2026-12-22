@@ -318,6 +318,13 @@
         ctx.fillStyle = C.variant;
         ctx.font = '400 22px "Montserrat", -apple-system, system-ui, sans-serif';
         var sum = wrapLines(ctx, spec.summary, textMax, 3);
+        var sumText = spec.summary;
+        /* A release intro can run past three lines. Shorten it at a clause
+           boundary rather than dropping the last line mid-sentence. */
+        while (sum.overflow && sumText.length > 60) {
+          sumText = shorten(sumText, sumText.length - 20);
+          sum = wrapLines(ctx, sumText, textMax, 3);
+        }
         var sy = bodyTop + 160;
         sum.lines.forEach(function (ln) {
           ctx.fillText(ln, PAD, sy);

@@ -6,7 +6,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LOADERS - an Android media downloader by Ziad Yahya</title>
-<meta name="description" content="LOADERS saves video and audio from a link on the phone, using yt-dlp and FFmpeg. Version 1.0.0, Android 7.0+, GPL-3.0-or-later.">
+<meta name="description" content="LOADERS saves video and audio from a link on the phone, using yt-dlp and FFmpeg. Version 1.2.0, Android 7.0+, GPL-3.0-or-later.">
 <meta name="theme-color" content="#101010">
 <link rel="canonical" href="https://ziad.devs.li/loaders.html">
 <link rel="icon" type="image/svg+xml" href="/l-mark.svg">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ziad Yahya">
 <meta property="og:title" content="LOADERS - an Android media downloader by Ziad Yahya">
-<meta property="og:description" content="Save video and audio from a link, on the phone. yt-dlp and FFmpeg, no account, no backend. Version 1.0.0, Android 7.0+.">
+<meta property="og:description" content="Save video and audio from a link, on the phone. yt-dlp and FFmpeg, no account, no backend. Version 1.2.0, Android 7.0+.">
 <meta property="og:url" content="https://ziad.devs.li/loaders.html">
 <meta property="og:image" content="https://ziad.devs.li/og.png">
 <meta property="og:image:width" content="1200">
@@ -22,7 +22,7 @@
 <meta property="og:image:alt" content="LOADERS, an Android media downloader by Ziad Yahya">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="LOADERS - an Android media downloader by Ziad Yahya">
-<meta name="twitter:description" content="Save video and audio from a link, on the phone. yt-dlp and FFmpeg, no account, no backend. Version 1.0.0, Android 7.0+.">
+<meta name="twitter:description" content="Save video and audio from a link, on the phone. yt-dlp and FFmpeg, no account, no backend. Version 1.2.0, Android 7.0+.">
 <meta name="twitter:image" content="https://ziad.devs.li/og.png">
 <meta name="twitter:image:alt" content="LOADERS, an Android media downloader by Ziad Yahya">
 
@@ -70,7 +70,7 @@
             <svg class="ms ico" aria-hidden="true" focusable="false"><use href="#i-download"/></svg>
             <span>Download</span>
           </a>
-          <p class="cta-note">110 MB &middot; Android 7.0 (API 24)+ &middot; arm64-v8a or x86_64</p>
+          <p class="cta-note">125 MB &middot; Android 7.0 (API 24)+ &middot; arm64-v8a or x86_64</p>
         </div>
       </div>
     </div>
@@ -79,22 +79,22 @@
   <section class="sec" id="release">
     <div class="sec-head">
       <p class="eyebrow">Release</p>
-      <h2 class="sec-title">Version 1.0.0</h2>
+      <h2 class="sec-title">Version 1.2.0</h2>
     </div>
 
     <p class="body-large">LOADERS saves video and audio from a link, on the phone. Paste a link, see the formats the source actually returns, pick one, and keep the file. Extraction runs on the device through yt-dlp and FFmpeg bundled with the app. No account, no backend, no analytics.</p>
     <p class="body-large">The format sheet lists what the source returned for that link: resolution, frame rate, codec, container and approximate size. Split video and audio tracks are muxed with FFmpeg, and the finished file is checked for a video and an audio track before the download counts as complete. Downloads continue in a foreground service, and you can pause, resume or cancel them from the notification. A failed merge keeps its temporary files so it can be retried. The yt-dlp engine updates from its official releases, checked against the published SHA-256 and rolled back if a new version fails a health check.</p>
 
     <div class="panel reveal">
-      <p class="specs">Version 1.0.0 &middot; released 18 December 2026 &middot; 110 MB &middot; Android 7.0 (API 24) or newer &middot; arm64-v8a or x86_64</p>
+      <p class="specs">Version 1.2.0 &middot; released 22 December 2026 &middot; 125 MB &middot; Android 7.0 (API 24) or newer &middot; arm64-v8a or x86_64</p>
       <p class="install"><strong>How to install:</strong> download the APK on your phone, open the file, and allow installs from this source when Android asks. Android 7.0 (API 24) or newer, arm64-v8a or x86_64.</p>
       <p class="after">Free software under GPL-3.0. The full source is in <a href="https://github.com/ziaddotdev/loaders-media-collector">this repository</a>.</p>
       <p class="after">No account, no backend, no analytics.</p>
       <p class="hash">SHA-256 of app-release.apk
-        <code>dc037fb8599dce564ebdb7e5be9389d882274fd2d68767bcb496221282223515</code>
+        <code>2cf8e1011c716169c8506f6a837505914be1edcf16f262f07c7f8bfd6373aa22</code>
       </p>
       <p class="after">Check it with <code>sha256sum app-release.apk</code> before installing.<br>
-        <svg class="ms ico" aria-hidden="true" focusable="false"><use href="#i-verified_user"/></svg> VirusTotal: <a href="https://www.virustotal.com/gui/file/dc037fb8599dce564ebdb7e5be9389d882274fd2d68767bcb496221282223515">0 of 57 engines</a> &middot;
+        <svg class="ms ico" aria-hidden="true" focusable="false"><use href="#i-verified_user"/></svg> VirusTotal: <a href="https://www.virustotal.com/gui/file/2cf8e1011c716169c8506f6a837505914be1edcf16f262f07c7f8bfd6373aa22">report for this build</a> &middot;
         All releases and release notes: <a href="https://github.com/ziaddotdev/loaders-media-collector/releases">github.com/ziaddotdev/loaders-media-collector/releases</a></p>
     </div>
   </section>
@@ -105,6 +105,11 @@
       <h2 class="sec-title">Version history</h2>
     </div>
     <ol class="versions" id="version-list" data-source="static">
+      <li>
+        <div class="v-head"><span class="title-medium">1.2.0</span> <span class="body-medium v-date">22 December 2026</span></div>
+        <p class="body-medium">The engine now initializes in release builds, updates refuse to run instead of breaking a working install, and rollback no longer deletes the working copy first.</p>
+        <p class="body-medium v-links"><a class="with-icon" href="https://github.com/ziaddotdev/loaders-media-collector/releases/tag/v1.2.0"><svg class="ms ico" aria-hidden="true" focusable="false"><use href="#i-description"/></svg>Release notes for 1.2.0</a> &middot; <a href="https://github.com/ziaddotdev/loaders-media-collector/releases/latest/download/app-release.apk">app-release.apk</a></p>
+      </li>
       <li>
         <div class="v-head"><span class="title-medium">1.0.0</span> <span class="body-medium v-date">18 December 2026</span></div>
         <p class="body-medium">First release. Formats come from the source itself, split video and audio tracks are merged with FFmpeg and the finished file is checked before a download counts as complete, downloads keep running in the background, and the yt-dlp engine updates with a SHA-256 check and rollback. Ships with a library, an in-app browser, and an Arabic and English interface with full RTL layout.</p>
@@ -142,7 +147,7 @@
   <section class="sec" id="features">
     <div class="sec-head">
       <p class="eyebrow">Features</p>
-      <h2 class="sec-title">What 1.0.0 does</h2>
+      <h2 class="sec-title">What 1.2.0 does</h2>
     </div>
     <ul class="facts body-large reveal">
       <li>Formats come from the source: resolution, frame rate, codec, container and approximate size, with best available, best MP4, audio only, or a manual pick from the real list.</li>
@@ -202,7 +207,7 @@
     </div>
     <div class="footer-bottom">
       <span>&copy; 2026</span>
-      <span>LOADERS 1.0.0 &middot; GPL-3.0-or-later</span>
+      <span>LOADERS 1.2.0 &middot; GPL-3.0-or-later</span>
     </div>
   </footer>
 
